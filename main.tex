@@ -2316,7 +2316,8 @@ Se $\xi_k\in\overline{x^k\ x^*}$ allora anche:
          & f\in\mathcal{C}^2\Rightarrow f''\left(\xi_k\right)\to f''\left(x^*\right) \\
          & f\in\mathcal{C}^1\Rightarrow f'\left(\xi_k\right)\to f'\left(x^*\right)
     \end{cases}\]
-    Questa convergenza è detta \textbf{quadratica}
+    Questa convergenza è detta \textbf{quadratica}, perchè abbiamo: \[\lim_{k\to\infty}C\left|e_k^2\right|=e_{k+1}\quad\Rightarrow\quad\lim_{k\to\infty}\frac{\left|e_{k+1}\right|}{\left|e_k^2\right|}\]
+    Dove $C$ è una costante.
 
 \subsection{Criteri di arresto}
 Un algoritmo come quello di Newton non può continuare all'infinito, serve quindi un \textbf{criterio di arresto}.
@@ -2382,7 +2383,7 @@ Generalizzando:
 \begin{align*}
     &g(x^*)=x^*\\
     &g'(x^*)=g''(x^*)\dots = g^{(l-1)(x^*)=0,\quad g^{(l)}\ne0}\\
-    &\lim_{k\to+\infty}\frac{\left|e^{k+1}\right|}{\left|e^k\right|^l=\frac{\left|g^{(l)}(x^*)\right|}{e!}}
+    &\lim_{k\to+\infty}\frac{\left|e^{k+1}\right|}{\left|e^k\right|^l}=\frac{\left|g^{(l)}(x^*)\right|}{e!}
 \end{align*}
 
 Possiamo perciò, riscrivere Newton come:
@@ -2393,7 +2394,8 @@ Possiamo perciò, riscrivere Newton come:
 
 Di conseguenza:
 \[g'(x)=1-\frac{f'(x)f'(x)-f(x)f''(x)}{\left(f'(x)\right)^2}=\frac{ff''}{\left(f'\right)^2}(x)\]
-Se $x^*$ è una radice semplice, allora $g'(x^*)=0$
+Se $x^*$ è una radice semplice, allora $x^*=x^*-\frac{f(x^*)}{f'(x^*)}$, se $f'(x^*)\ne0\ \Rightarrow\ f(x^*)=0$. Inoltre $g'(x^*)=0$.
+Questo dice che se la radice è semplice si ha convergenza almeno quadratica. 
 
 La prima parte della dimostrazione del metodo di Newton permette di notare che: $\exists\ \delta>0$ tale che $g\left([x_0-\delta,x_0+\delta]\right)\subseteq[x_0-\delta,x_0+\delta]$
 
@@ -2404,12 +2406,57 @@ La prima parte della dimostrazione del metodo di Newton permette di notare che: 
 \end{itemize}
 Quindi se scelgo il più piccolo tra questi due punti, ottengo un intervallo in cui valgono le ipotesi del lemma delle contrazioni 2 (Teorema 10).
 
+\begin{defi}{Radice multipla}{}
+Una radice ha molteplicità $m$ quando:\[f(x^*)=0\]
+e
+\[f'(x^*)=f''(x^*)\dots = f^{(m-1)}(x^*)=0\quad f^{(m)}(x^*)\ne0\]
+ossia la funzione ha le prime $m-1$ derivate che si annullano.
+\end{defi}
+\hspace{10pt}
 \begin{theo}{Convergenza locale per radici multiple}{}
-    Se abbiamo $f\in\mathcal{C}^n\left([a,b]\right)\ x^*\in]a,b[$ radice di ordine $n>1$, allora $\exists\ \delta>0$ tale che:
+    Se abbiamo $f\in\mathcal{C}^m\left([a,b]\right)\ x^*\in]a,b[$ radice di ordine $m>1$, allora $\exists\ \delta>0$ tale che:
     \begin{itemize}
         \item Il metodo di Newton è ben definito in $[x^*-\delta,x^*+\delta]$
         \item $\forall x^*\in[x^*-\delta,x^*+\delta]\quad x^k\to x^*$
-        \item \large$\underset{k\to+\infty}{\lim}\frac{\left|e_{k+1}\right|}{\left|e_k\right|}=\frac{n-1}{n}$\normalsize
+        \item \large$\underset{k\to+\infty}{\lim}\frac{\left|e_{k+1}\right|}{\left|e_k\right|}=\frac{m-1}{m}$\normalsize
     \end{itemize}
 \end{theo}
+\colorbox{yellow}{Dimostrazione}:\\
+Adesso voglio dimostrare che Newton converge per un punto sufficientemente vicino alla radice.
+Per far ciò mostriamo che: $g(x^*)=x^*$ e $\left|g'(x^*)\right|<1$.
+\begin{align*}
+    &g(x)=\begin{cases}
+        &x-\frac{f(x)}{f'(x)}\quad\text{se }x\ne x^*\\
+        &x^*\quad\text{se }x=x^*
+    \end{cases}\\
+    &f(x)=\underbrace{f(x^*)+f'(x^*)(x-x^*)}_0+\frac{f''(\xi)}2(x-x^*)^2\qquad \xi,\eta\in\overline{x\ x^*}\\
+    &f'(x)=\underbrace{f'(x^*)}_0+f''(\eta)(x-x^*)\\
+    &\frac{f(x)}{f'(x)}=\frac{f''(\xi)(x-x^*)^2}{2f''(\eta)(x-x^*)}=\frac{f''(\xi)}{2f''(\eta)}(x-x^*)
+\end{align*}
+\begin{align*}
+    &\text{Continuità di $g$}\\
+    &x^*=\lim_{x\to x^*}\underbrace{x-\frac{f''(\xi)}{2f''(\eta)}(x-x^*)}_{g(x)}=x^*\\
+    &\frac{f''(\xi)}{2f''(\eta)}\quad\text{Converge a }\to\quad\frac{f''(x^*)}{2f''(x^*)}\in\mathbb{R}\quad\Rightarrow\quad\frac{f''(\xi)}{2f''(\eta)}(x-x^*)\to 0
+\end{align*}
+Adesso dobbiamo guardare che la derivata sia minore di 1:
+\begin{align*}
+    &g'(x)=1-\frac{\left(f'(x)\right)^2-f''(x)f(x)}{\left(f'(x)\right)^2}=\frac{f(x)f''(x)}{\left(f'(x)\right)^2}\\
+    &\text{Sostituisco $f(x)$ e $f'(x)$ con i valori calcolati in precedenza e ottengo:}\\
+    &g'(x)=\frac{f''(x)\cdot f''(\xi)\left(x-x^*\right)^2}{2\left(f''(\eta)\right)^2\left(x-x^*\right)^2}=\frac{1}{2}\cdot\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2}\\
+    &\lim_{x\to x^*}g'(x)=\frac{1}{2}\lim_{x\to x^*}\underbrace{\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2}}_1=\boxed{\frac{1}{2}<1}
+\end{align*}
+Abbiamo trovato che la mappa di iterazione di Newton è ben posta anche con radice \underline{doppia} isolata e in un intervallo vicino a tale punto.\\
+In questo modo più il lemma delle contrazioni 2°, abbiamo dimostrato la conv. locale per radici multiple.
+
+Se il costo di calcolo della derivatà è molto elevato, si possono usare delle varianti di Newton.
+\begin{defi}{Varianti "Newton inesatto"}{}
+    Si usano delle approssimazioni di $f'$. Per esempio:
+    \begin{itemize}
+        \item $f'(x^k)\approx f'(x^*)\forall k$ \textbf{tangente fissa}, in questo modo si elimina la convergenza quadrata, ma si ha quella lineare.
+        \item $f'(x^k)\approx \frac{f(x_1)-f(x_0)}{x_1-x_0}$ \textbf{secante fissa}, ossia faccio un rapporto incrementale tra due $x$ non troppo distanti e vicine tra loro.
+        Anche qui si ha convergenza lineare.
+        \item $f'(x^k)\approx \frac{f(x^k)-f(x^{k-1})}{x_k-x_{k-1}}$ \textbf{secante variabile}, ha ordine di convergenza locale $\rho=\frac{1+\sqrt 5}{2}\approx 1.6$.
+    \end{itemize}
+\end{defi}
+
 \end{document}
