@@ -2503,25 +2503,37 @@ Condizioni di interpolazione $\phi(x_i)=y_i\quad i=0,\dots,n$:
 \end{align*}
 Lo scrivo come sistema $Ac=b$
 \[C=\begin{pmatrix}
-    &c_0\\
-    &\vdots\\
-    &c_n
+    c_0\\
+    \vdots\\
+    c_n
 \end{pmatrix}\quad b=\begin{pmatrix}
-    &y_0\\
-    &\vdots\\
-    &y_n
+    y_0\\
+    \vdots\\
+    y_n
 \end{pmatrix}\quad A=\begin{pmatrix}
-    &\phi_0(x_0)&\dots&\phi_n(x_0)\\
-    &\vdots&\vdots&\vdots\\
-    &\phi_0(x_n)&\dots&\phi_n(x_n)
+    \phi_0(x_0)&\dots&\phi_n(x_0)\\
+    \vdots&\vdots&\vdots\\
+    \phi_0(x_n)&\dots&\phi_n(x_n)
 \end{pmatrix}=\left(\phi_j(x_i)\right)_{i,j=0,\dots,n}\]
 
 Se $A$ è invertibile, allora $\forall \begin{pmatrix}
-    &y_0\\
-    &\vdots\\
-    &y_n
+    y_0\\
+    \vdots\\
+    y_n
 \end{pmatrix}\in\mathbb R^{n+1}\ \exists$ unica $\phi$ interpolante.\\
 \colorbox{yellow}{Nota}: l'invertibilità dipende da $\{x_0,\dots,x_n\}$ e $\{\phi_0,\dots,\phi_n\}$.
 
+Inoltre, se $\phi_0\dots\phi_n=\{x_0\dots x_n\}$ e $V=\mathcal P^n$ spazio dei polinomi di grado $\le n$. Allora:
+\[A=\begin{pmatrix}
+    1&x_0&x_0^2&\dots&x_0^n\\
+    \vdots&&&&\vdots\\
+    1&x_n&x_n^2&\dots&x_n^n
+\end{pmatrix}\qquad\text{Matrice di Vandermonde monomiale}\]
+
+\begin{theo}{Vandermonde}{}
+    La matrice di Vandermonde su $n+1$ punti è invertibile se e solo se, tutti i punti sono \underline{distinti}. 
+    Inoltre:\[\det A=\Pi_{i=0}^{n-1}\Pi^n_{j=i+1}\left(x_j-x_i\right)\]
+\end{theo}
+\colorbox{yellow}{Dimostrazione}:
 
 \end{document}
