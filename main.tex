@@ -2460,5 +2460,68 @@ Se il costo di calcolo della derivatà è molto elevato, si possono usare delle 
 \end{defi}
 
 \section{Approssimazione di Dati e Funzioni}
+Supponiamo di avere $(x_i,y_i)\in\mathbb R$ con $i=0,\dots,n$ e $y_i=f(x_i)$, ossia è un campionamento di $f$.
+
+Di questi dati vogliamo creare un modello matematico: $g\in V$ (spazio vettoriale di funzione), in modo che $g\approx f$ in un senso da precisare.
+Questa procedura serve per:
+\begin{itemize}
+    \item Valutare $x\to f(x)\quad x\notin\{x_0,\dots,x_n\}$
+    \item Derivare $x\mapsto f'(x)$
+    \item Calcolare gli zeri
+    \item Integrare $\int_{a}^{b}f(x)\cdot dx$
+\end{itemize}
+
+Vogliamo trovare quindi l'approssimazione $g$ di $f$ in modo che le operazioni sopra siano più accessibili dal punto di vista computazionale.
+Un metodo è l'\textbf{interpolazione}.
+\subsection{Interpolazione}
+\begin{defi}{Interpolazione}{}
+Supponiamo di avere $\phi_0,\phi_1,\dots,\phi_n\in\mathcal C^0([a,b])$ e consideriamo lo spazio vettoriale generato, ossia:
+\[V=\operatorname{span}<\phi_0,\dots,\phi_1>\ := \ \{\phi\in\mathcal C^0\left([a,b]\right)\quad \phi(x)=\sum_{j=0}^{n}c_j\phi_j(x)\}\]
+
+Voglio trovare $\phi\in V$ tale che
+\[\phi(x_i)=y_i\quad i=0,\dots,n\]
+Una tale $\phi$ si dice che \underline{interpola i valori $y_i$} (funzione $f$) sui nodi $x_0,\dots,x_n$
+\end{defi}
+\hspace{10pt}
+\begin{ex}{Applicazione Interpolazione}{}
+    \begin{itemize}
+        \item Interpolazione polinomiale $V=\mathcal P^n$ polinomio di grado al più $n$
+        \[\mathcal P^n=\operatorname{span}<x_j,\ j\in\{0,\dots,n\}>\]
+        \item Interpolazione trigonometrica invece che $[a,b]$ si usa $[0,2\pi]$
+        \[V=\operatorname{span}<e^{2\pi ikx},\ k\in\{-n,\dots,0,\dots,n\}> \]
+    \end{itemize}
+\end{ex}
+
+Il problema di interpolazione è lineare perchè:
+\[\phi(x)=\sum_{j=0}^{n}\phi_j(x)c_j\]
+Condizioni di interpolazione $\phi(x_i)=y_i\quad i=0,\dots,n$:
+\begin{align*}
+    &\sum_{j=0}^{n}\phi_j(x_0)c_j=y_0\\
+    &\sum_{j=0}^{n}\phi_j(x_1)c_j=y_1\\
+    &\vdots\\
+    &\sum_{j=0}^{n}\phi_j(x_n)c_j=y_n
+\end{align*}
+Lo scrivo come sistema $Ac=b$
+\[C=\begin{pmatrix}
+    &c_0\\
+    &\vdots\\
+    &c_n
+\end{pmatrix}\quad b=\begin{pmatrix}
+    &y_0\\
+    &\vdots\\
+    &y_n
+\end{pmatrix}\quad A=\begin{pmatrix}
+    &\phi_0(x_0)&\dots&\phi_n(x_0)\\
+    &\vdots&\vdots&\vdots\\
+    &\phi_0(x_n)&\dots&\phi_n(x_n)
+\end{pmatrix}=\left(\phi_j(x_i)\right)_{i,j=0,\dots,n}\]
+
+Se $A$ è invertibile, allora $\forall \begin{pmatrix}
+    &y_0\\
+    &\vdots\\
+    &y_n
+\end{pmatrix}\in\mathbb R^{n+1}\ \exists$ unica $\phi$ interpolante.\\
+\colorbox{yellow}{Nota}: l'invertibilità dipende da $\{x_0,\dots,x_n\}$ e $\{\phi_0,\dots,\phi_n\}$.
+
 
 \end{document}
