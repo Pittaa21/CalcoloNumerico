@@ -2533,7 +2533,12 @@ Inoltre, se $\phi_0\dots\phi_n=\{x_0\dots x_n\}$ e $V=\mathcal P^n$ spazio dei p
 \begin{theo}{Vandermonde}{}
     La matrice di Vandermonde su $n+1$ punti è invertibile se e solo se, tutti i punti sono \underline{distinti}. 
     Inoltre:\[\det A=\Pi_{i=0}^{n-1}\Pi^n_{j=i+1}\left(x_j-x_i\right)\]
-\end{theo}
-\colorbox{yellow}{Dimostrazione}:
 
+    $\Pi$ è come la sommatoria, ma si fanno i prodotti (\textbf{produttoria}).
+\end{theo}
+\colorbox{yellow}{Dimostrazione}: Per induzione finita.
+\begin{itemize}
+    \item un passo di LU sulla trasposta
+    \item raccolgo un fattoria diagonale
+\end{itemize}
 \end{document}
