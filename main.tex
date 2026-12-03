@@ -2616,6 +2616,16 @@ Quindi, se i nodi sono a due a due distinti, il determinante non è nullo.
 \colorbox{yellow}{Corollario}: Se $x_i\ne x_j\ \forall i\ne j$, 
 l'interpolazione polinomiale di grado $d$ più $n$ su $n+1$ punti esiste ed è unica $\forall\ y_0\dots y_n$.
 
-
+Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
+\begin{itemize}
+    \item \[l_j(x_i)=\delta_{i,j}:=\begin{cases}
+        &1\quad\text{se }i=j\\
+        &0
+    \end{cases}\]
+    \begin{align*}
+        &\phi(x)=\sum_{j=0}^{n}l_j(x)c_j\\
+        &\phi(x_i)=\sum_{j=0}^{n}l_j(x_i)c_j\underset{\text{cond. interp.}}{=}y_i
+    \end{align*}
+\end{itemize}
 
 \end{document}
