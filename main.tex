@@ -2574,7 +2574,48 @@ Il cui determinante è uguale:
 
 Ora riscriviamo $\widetilde{A}^{(1)}$, mettendo gli zeri:
 \begin{align*}
-    &f
+    &\widetilde{A}^{(1)}=\begin{pmatrix}
+        1&0&\dots&\dots&0\\
+        \vdots&\left(x_1-x_0\right)x_1^0&\left(x_1-x_0\right)x_1&\dots&\left(x_1-x_0\right)x_1^{n-1}\\
+        \vdots&\left(x_2-x_0\right)x_2^0&\left(x_2-x_0\right)x_2&\dots&\left(x_2-x_0\right)x_2^{n-1}\\
+        \vdots&\vdots&\vdots&\vdots&\vdots\\
+        1&\left(x_n-x_0\right)x_n^0&\left(x_n-x_0\right)x_n&\dots&\left(x_n-x_0\right)x_n^{n-1}\\
+    \end{pmatrix}\\
+    &=\begin{pmatrix}
+        1&0&\dots&0\\
+        0&x_1-x_0&\ddots&\vdots\\
+        \vdots&\ddots&\ddots&0\\
+        0&\dots&0&x_n-x_0
+    \end{pmatrix}\cdot\begin{pmatrix}
+        1&0&\dots&\dots&0\\
+        \vdots&x_1^0&x_1^1&\dots&x_1^{n-1}\\
+        \vdots\\
+        1&x_n^0&x_n^1&\dots&x_n^{n-1}
+    \end{pmatrix}
 \end{align*}
+Nella seconda matrice della moltiplicazione se togliamo la prima riga e colonna, otteniamo $A^{(2)}$. Quindi:
+\[\det\left(\widetilde A^{(1)}\right)=\Pi_{j=1}^n\left(x_j-x_0\right)\cdot 1\cdot\det A^{(2)}\]
+\colorbox{yellow}{Osservazione}: $A^{(2)}$ è la matrice di Vandermonde per i polinomi di grado $\le n-1$ e i punti $x_1,x_2,\dots,x_n$.
+
+Adesso applico l'induzione finita:
+\begin{align*}
+    &\det\left(A^{(1)}\right)=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\det A^{(2)}\\
+    &\det\left(A^{(2)}\right)=\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}\\
+    &\det A=\det A^{(1)}=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot \Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}\\
+    \text{(Iterando) }&=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\dots\cdot\Pi_{j_n=n}^n\left(x_{j}-x_{n-1}\right)\\
+    &=\Pi_{i=0}^{n-1}\Pi_{j=i+1}^n\left(x_j-x_i\right)=\Pi_{j>i}^n\left(x_j-x_i\right)
+\end{align*}
+
+Osservazioni:
+\begin{itemize}
+    \item Se $\det A=0$, allora almeno un fattore è nullo $\exists\overline{j}\ne\overline{i}$ tale che $x_{\overline{j}}=x_{\overline{i}}$
+    \item Se $x_i\ne x_j\ \forall i\ne j$, allora $\det A$ è il prodotto di radici non nulle e dunque $\det A\ne 0\ \Rightarrow\ A$ è \textbf{invertibile}.
+\end{itemize}
+Quindi, se i nodi sono a due a due distinti, il determinante non è nullo.
+
+\colorbox{yellow}{Corollario}: Se $x_i\ne x_j\ \forall i\ne j$, 
+l'interpolazione polinomiale di grado $d$ più $n$ su $n+1$ punti esiste ed è unica $\forall\ y_0\dots y_n$.
+
+
 
 \end{document}
