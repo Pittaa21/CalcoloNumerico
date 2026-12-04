@@ -2542,7 +2542,7 @@ La \textbf{Matrice di Vandermonde} ha quindi le righe che partono da 1, in progr
 \colorbox{yellow}{Dimostrazione}: Per induzione finita, in cui ad ogni passo facciamo:
 \begin{itemize}
     \item un passo di LU sulla trasposta
-    \item raccolgo un fattoria diagonale
+    \item raccolgo un fattore diagonale
 \end{itemize}
 
 \begin{align*}
@@ -2650,14 +2650,62 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
                 1\\
                 \vdots\\
                 0
-            \end{pmatrix}=e_j\quad V=\left[\phi_h(x_i)\right]_{i,h=0\dots n}\\
-            &Questa è una matrice di Vandermonde genralizzata\\
+            \end{pmatrix}=e_j\qquad \underset{\text{Matrice di Vandermonde generalizzata}}{V=\left[\phi_h(x_i)\right]_{i,h=0\dots n}}\\
             &\begin{pmatrix}
-                \sum_{h=0}^{n}a_{hj}\phi_h(x_0)\\
+                \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_0)\\
                 \vdots\\
-                \sum_{h=0}^{n}a_{hj}\phi_h(x_n)
-            \end{pmatrix}=
+                \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_n)
+            \end{pmatrix}=V\cdot\begin{pmatrix}
+                a_{0j}\\
+                \vdots\\
+                a_{nj}
+            \end{pmatrix}
         \end{align*}
-\end{itemize}
+        $\triangle$ si riscrive in forma matriciale come: $V\cdot\begin{pmatrix}
+            a_{0j}\\
+            \vdots\\
+            a_{nj}
+        \end{pmatrix}=e_j$\\
+        dove gli $a_{n,j}$ sono i coefficienti della base $j$-esima di Lagrange.
+
+        Se $V$ è invertibile (nel caso polinomiale $\Leftrightarrow$ i punti sono distinti), allora
+        \[\begin{pmatrix}
+            a_{0j}\\
+            \vdots\\
+            a_{nj}
+        \end{pmatrix}=V^{-1}e_j\]
+        Sono i coefficienti di $l_j(x)$ sulla base $\phi_0\dots\phi_n$.
+        \begin{align*}
+            &V\cdot\begin{pmatrix}
+                a_{00}&a_{01}&\dots&a_{0n}\\
+                \vdots&\vdots&&\vdots\\
+                a_{n0}&a_{n1}&\dots&a_{nn}
+            \end{pmatrix}=\begin{pmatrix}
+                e_0&e_1&\dots&e_n   
+            \end{pmatrix}\\
+            &\text{La matrice a destra è quella identità $\mathbb 1_{n+1}$, rappresenta dai vettori della base canonica}\\
+            &\Rightarrow\begin{pmatrix}
+                a_{0j}\\
+                \vdots\\
+                a_{nj}
+            \end{pmatrix}\text{ è la $j$-esima colonna dell' inversa della matrice di Vandermonde gen.}
+        \end{align*}
+\end{itemize}         
+        \colorbox{yellow}{Corollario}: nel caso polinomiale, se ho $n+1$ punti distinti esiste ed è unica la base cardinale
+        detta dei \textbf{polinomi di Lagrange}.
+
+        Se $l_j(x)$ è un polinomio di Lagrange, allora ha $n$ zeri che sono $x_i$ tale che $i\ne j$. Inoltre ha grado
+        $\le n$ perchè lo abbiamo costruito in $\mathcal P^n$, ma ha grado $\ge n$ perchè ha $n$ zeri.
+
+        $l_j(x)$ è divisibile per $\Pi_{i\ne j}\left(x-x_i\right)$ (Teorema di \textbf{Ruffini}) questo polinomio ha gradon $n$.\\
+        Quindi un polinomio di grado $n$ diviso per un altro con lo stesso grado si ottiene una \underline{costante}.
+        \[l_j(x)=C\cdot\Pi_{i\ne j}\left(x-x_i\right)\]
+
+        Si ha però la condizione che $l_j(x_j)=1$ e si ottiene:
+        \[l_j(x_j)=1=C\cdot\Pi_{i\ne j}\left(x_j-x_i\right)\Rightarrow C=\frac{1}{\Pi_{i\ne j}\left(x_j-x_i\right)}\]
+
+        Unendo queste due equivalenze si ha che so scrivere $l_j(x)$, come:
+        \[\Pi_{i\ne j}\left(\frac{x-x_i}{x_j-x_i}\right)\]
+        Ho quindi la formula per i polinomi di Lagrange.
 
 \end{document}
