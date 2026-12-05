@@ -2706,7 +2706,22 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
 
         Unendo queste due equivalenze si ha che so scrivere $l_j(x)$, come:
         \[\Pi_{i\ne j}\left(\frac{x-x_i}{x_j-x_i}\right)\]
-        Ho quindi la formula per i polinomi di Lagrange.
+        Ho quindi la formula per i polinomi di Lagrange, che sono fondamentali per lo studio del problema di interpolazione.
+        \vspace{10pt}
+        \begin{defi}{Operatore di Interpolazione}{}
+            Siano $x_0,\dots,x_n$ nodi distinti nell'intervallo $[a,b]$. L'\textbf{operatore di interpolazione} $I_n$
+            è definito come la funzione $I_n:\ \mathcal{C}^0\left([a,b]\right)\to\mathcal{P}^n\subset \mathcal{C}^0\left([a,b]\right)$.
+            Associa ad ogni funzione $f\in\mathcal{C}^0\left([a,b]\right)$ l'unico polinomio $I_n[f]\in\mathcal{P}^n$ tale che:
+            \[I_n[f](x_i)=f(x_i)\ \forall i\in\{0,\dots,n\}\]
+        \end{defi}
+        L'operatore di interpolazione ha le seguenti proprietà:
+        \begin{itemize}
+            \item \textbf{Linearità}: \[I_n[\alpha f+\beta g](x)=\alpha I_n[f](x)+\beta I_n[g](x)\]
+            \item \textbf{Immediata}: ossia se $p\in\mathcal{P}^n$, allora $I_n[p]$ è un polinomio di grado al più $n$
+            che sugli $x_i$ assume lo stesso valore di $p$. Ossia
+            \[p=I_n[p]\ \forall p\in\mathcal{P}^n\]
+        \end{itemize}
+        Si dice quindi che $I_n$ è operatore di proiezione lineare su $\mathcal{P}^n$.\vspace{10pt}
 
         \begin{defi}{Costante di Lebesgue}{}
         Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti,
@@ -2715,22 +2730,29 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         La stima è ottimale, dato che vale l'uguaglianza.
 
         Inotre $\Lambda_m$ si chiama \textbf{costante di Lebesgue} ed è definita come:
-        \[\Lambda_n=\underset{x\in[a,b]}{\max}=\sum_{j=0}^{n}\left|l_j(x)\right|\]
+        \[\Lambda_n=\underset{x\in[a,b]}{\max}\sum_{j=0}^{n}\left|l_j(x)\right|\]
         
         \end{defi}
         \colorbox{yellow}{Dimostrazione}: Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ con $\widetilde{f}$ una approssimazione
-        in norma uniforme di $f$:\[\left\|f-\widetilde{f}\right\|_u=\max_{x\in[a,b]}\left|f(x)-\widetilde{f}(x)\right|\]
+        in norma uniforme di $f$:\[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u=\max_{x\in[a,b]}\left|\sum_{j=0}^{n}\left(f(x)-\widetilde{f}(x)\right)\cdot l_j(x)\right|\]
 
         Siano $p$ il polinomio che interpola $f$ su $x_0,\dots,x_n\quad p(x_i)=f(x_i)\ \forall i=0,\dots,n$ e $\widetilde{p}$
         il polinomio che interpola $\widetilde{f}$ sugli stessi nodi allora: $\widetilde{p}(x_i)=\widetilde{f}(x_i)\ \forall i$.
         Cerco quindi una stima di $\left\|p-\widetilde{p}\right\|_u$:
         \begin{align*}
-            &\left|p(x)-\widetilde{p}(x)\right|=\left|\sum_{i=0}^{n}f(x_i)\cdot l_i(x)-\sum_{i=0}^{n}\widetilde{f}(x_i)\cdot l_i(x)\right|\\
-            =\left|\sum_{i=0}^{n}l_i(x)\cdot\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\\
+            \left|p(x)-\widetilde{p}(x)\right|&=\left|\sum_{i=0}^{n}f(x_i)\cdot l_i(x)-\sum_{i=0}^{n}\widetilde{f}(x_i)\cdot l_i(x)\right|\\
+            &=\left|\sum_{i=0}^{n}l_i(x)\cdot\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\\
+            \text{quindi }\left\|p-\widetilde{p}\right\|_u&=\max_{x\in[a,b]}\left|p(x)-\widetilde{p}(x)\right|\\
+            &=\max_{x\in[a,b]}\left|\sum_{i=0}^{n}l_i(x)\cdot\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\le\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\\
+            \text{siccome }&x_i\in[a,b]\Rightarrow\left|f(x_i)-\widetilde{f}(x_i)\right|\le\left\|f-\widetilde{f}\right\|_u\\
+            \text{allora }&\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\le\left\|f-\widetilde{f}\right\|_u\cdot\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|
         \end{align*}
+        Infine, abbiamo quindi la stima:
+        \[\left\|p-\widetilde{p}\right\|_u\le\left\|f-\widetilde{f}\right\|_u\cdot\max_{x\in[a,b]}\sum_{j=0}^{n}\left|l_j(x)\right|\]
+        E possiamo sostituire quindi il valore massimo della sommatoria con $\Delta_n$, per la sua definizione.
 
-
-        \colorbox{yellow}{Nota}: La constante di Lebesgue, misura il condizionamento assoluto del problema di interpolazione.
+        \colorbox{yellow}{Nota}: La constante di Lebesgue, misura il condizionamento assoluto del problema di interpolazione e dipende solo
+        dall'intervallo $[a,b]$ e dall'insieme dei punti $x_0,\dots,x_n$.
 
 
 \end{document}
