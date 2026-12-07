@@ -540,14 +540,14 @@ $$
         \right)^{1/p}
     }
 $$
-\subsection{Norma infinito}
-\begin{defi}{Norma infinito}{}
-    La norma infinito è definita come:
-    $$
-        \|v\|_\infty
-        :=
-        \max_i |v_i|
-    $$
+\subsection{Norma infinito e uniforme}
+\begin{defi}{Norma infinito e uniforme}{}
+    Nel caso di un vettore $v$ in uno spazio di dimensione finita si ha:
+    \[\|v\|_\infty:=\max_i |v_i|\]
+
+    Nelle funzioni continue norma \textbf{infinito} e \textbf{uniforme}, coincidono per il teorema di Weistrass e sono definite come:
+    \[\left\|f\right\|_u:=\max_{x\in[a,b]}|f(x|)\ =\sup_{x\in[a,b]}f(x)=:\left\|f\right\|_\infty\]
+
 \end{defi}
 \subsection{Equivalenza delle norme}
 
@@ -2734,25 +2734,49 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         
         \end{defi}
         \colorbox{yellow}{Dimostrazione}: Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ con $\widetilde{f}$ una approssimazione
-        in norma uniforme di $f$:\[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u=\max_{x\in[a,b]}\left|\sum_{j=0}^{n}\left(f(x)-\widetilde{f}(x)\right)\cdot l_j(x)\right|\]
-
-        Siano $p$ il polinomio che interpola $f$ su $x_0,\dots,x_n\quad p(x_i)=f(x_i)\ \forall i=0,\dots,n$ e $\widetilde{p}$
-        il polinomio che interpola $\widetilde{f}$ sugli stessi nodi allora: $\widetilde{p}(x_i)=\widetilde{f}(x_i)\ \forall i$.
-        Cerco quindi una stima di $\left\|p-\widetilde{p}\right\|_u$:
+        in norma uniforme (infinito) di $f$:
         \begin{align*}
-            \left|p(x)-\widetilde{p}(x)\right|&=\left|\sum_{i=0}^{n}f(x_i)\cdot l_i(x)-\sum_{i=0}^{n}\widetilde{f}(x_i)\cdot l_i(x)\right|\\
-            &=\left|\sum_{i=0}^{n}l_i(x)\cdot\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\\
-            \text{quindi }\left\|p-\widetilde{p}\right\|_u&=\max_{x\in[a,b]}\left|p(x)-\widetilde{p}(x)\right|\\
-            &=\max_{x\in[a,b]}\left|\sum_{i=0}^{n}l_i(x)\cdot\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\le\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\\
-            \text{siccome }&x_i\in[a,b]\Rightarrow\left|f(x_i)-\widetilde{f}(x_i)\right|\le\left\|f-\widetilde{f}\right\|_u\\
-            \text{allora }&\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|\left(f(x_i)-\widetilde{f}(x_i)\right)\right|\le\left\|f-\widetilde{f}\right\|_u\cdot\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|
+            \left\|I_n[f]-I_n[\widetilde{f}]\right\|_u&=\max_{x\in[a,b]}\left|\sum_{j=0}^{n}\left(f(x)-\widetilde{f}(x)\right)\cdot l_j(x)\right|\\
+            &\le\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|f(x_i)-\widetilde{f}(x_i)\right|\\
+            &\le\underbrace{\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|}_{\Lambda_n}\cdot\max_{x\in[a,b]}\sum_{i=0}^{n}\left|f(x)-\widetilde{f}(x)\right|\\
+            \text{Il secondo elemento}&\text{ della moltiplicazione corrisponde a: }\left\|f-\widetilde{f}\right\|_u\\
+            &=\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u
         \end{align*}
         Infine, abbiamo quindi la stima:
-        \[\left\|p-\widetilde{p}\right\|_u\le\left\|f-\widetilde{f}\right\|_u\cdot\max_{x\in[a,b]}\sum_{j=0}^{n}\left|l_j(x)\right|\]
-        E possiamo sostituire quindi il valore massimo della sommatoria con $\Delta_n$, per la sua definizione.
+        \[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u\le\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u\quad\checkmark\]
+
+        Nella stima appena dimostrata, vale l'uguaglianza nei seguenti casi:
+        \begin{itemize}
+            \item Se in un punto $x^*,\ \left|I_n[g](x^*)\right|=\left\|I_n[g]\right\|_u$ e il segno di $l_j(x^*)\cdot\left(f(x_j)-\widetilde{f}(x_j)\right)$ è costante.
+            \item Se $x^*$ massimizza, $\sum_{j=0}^{n}\left|l_j(x)\right|$.
+            \item Se $\left|f(x_j)-\widetilde{f}(x_j)\right|$ è costante rispetto $j$.
+            \item Se $\left\|f-\widetilde{f}\right\|_u=\max_{j\in\{0,\dots,n\}\left|f(x_j)-\widetilde{f}(x_j)\right|}$.
+        \end{itemize}
 
         \colorbox{yellow}{Nota}: La constante di Lebesgue, misura il condizionamento assoluto del problema di interpolazione e dipende solo
         dall'intervallo $[a,b]$ e dall'insieme dei punti $x_0,\dots,x_n$.
 
+        \colorbox{yellow}{Osservazione}: La norma indotta si può chiamare anche \textbf{operatoriale}. La norma operatoriale di $I_n$
+        è definita come:\[\left\|I_n\right\|:=\sup_{f\in\mathcal C^0\left([a,b]\right)\setminus\{0\}}\frac{\left\|I_n[f]\right\|_u}{\left\|f\right\|_u}\]
+        In questo modo si può dire che $\left\|I_n\right\|=\Lambda_n$ è il condizionamento assoluto globale dell'interpolazione.
 
+        \begin{theo}{Aprossimazione di Weistrass}{}
+            Sia $f\in\mathcal{C}^0\left([a,b]\right)$, allora per ogni $\epsilon>0$ esiste un polinomio $p$ tale che:
+            \[\left\|f-p\right\|_u\le\epsilon\]
+        \end{theo}
+        \colorbox{yellow}{Osservazioni}: Notiamo che questo teorema implica che abbiamo l'errore di miglior approssimazione polinomiale che tende a $0$:
+        \[\lim_{n}\min_{p\in\mathcal P^n}\left\|f-p\right\|_u=0\]
+        Non ci dice nulla però, sulla velocità di convergenza a $0$.
+
+        \begin{defi}{Stima di Lebesgue sull'errore di interpolazione}{}
+            Sia $f\in\mathcal C^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti in $[a,b]$. Allora vale:
+            \[\left\|f-I_n[f]\right\|_u\le\left(1+\Lambda\right)\min_{p\in\mathcal P^n}\left\|f-p\right\|_u\]
+        \end{defi}
+        \colorbox{yellow}{Dimostrazione}: Sia $p\in\mathcal P^n$, allora scriviamo che $I_n$ è una proiezione su $\mathcal{P}^n$:
+        \begin{align*}
+            \left\|f-I_n[f]\right\|_u&=\left\|f-p+p-I_n[f]\right\|_u=\left\|f-p+I_n[p]-I_n[f]\right\|_u=\left\|f-p-I_n[f-p]\right\|_u\\
+            &le\left\|f-p\right\|_u+\left\|I_n[f-p]\right\|_u\le\left\|f-p\right\|_u+\Lambda_n\left\|f-p\right\|_u\\
+            &=\left(1+\Lambda\right)\left\|f-p\right\|_u
+        \end{align*}
+        
 \end{document}
