@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.5)  9 DEC 2026 10:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.5)  10 DEC 2026 10:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1080,12 +1080,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 2636--2638
  []
 
 [50] [51] [52] [53]
-Overfull \hbox (26.3752pt too wide) in paragraph at lines 2812--2816
+Overfull \hbox (26.3752pt too wide) in paragraph at lines 2812--2817
 []\T1/atkinsn-LF/m/n/10 Nel cal-colo del poli-nomio in-ter-polante si ver-i-fica un prob-lema di mal-con-dizion-a-mento. Se la ma-trice $[][]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x[]; [] ; x[]\OT1/cmr/m/n/10 )$
  []
 
 
-Overfull \hbox (27.41272pt too wide) in paragraph at lines 2812--2816
+Overfull \hbox (27.41272pt too wide) in paragraph at lines 2812--2817
 \T1/atkinsn-LF/m/n/10 ha un con-dizion-a-mento con-tenuto ($\OML/cmm/m/it/10 k < \OT1/cmr/m/n/10 10[]$\T1/atkinsn-LF/m/n/10 ), si può pro-cedere di-ret-ta-mente a ri-sol-vere il sis-tema: $[][]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 x[]; [] ; x[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 c \OT1/cmr/m/n/10 =
  []
 
@@ -1099,21 +1099,21 @@ L3 programming layer <2026-09-09>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E4484F5C5419D81B0C37812C9BD21B36;10944.
+(rerunfilecheck)             Checksum: 58D67A6CFD4A7D12F552928AE98D57EF;11106.
  ) 
 Here is how much of TeX's memory you used:
- 39888 strings out of 467050
- 944350 string characters out of 5410550
+ 39890 strings out of 467050
+ 944380 string characters out of 5410550
  1535748 words of memory out of 5000000
- 68420 multiletter control sequences out of 15000+600000
+ 68421 multiletter control sequences out of 15000+600000
  764850 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  116i,22n,121p,779b,1965s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2026/texmf-dist/fonts/type1/public/atkinson/atkinsn-Bold.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/atkinson/atkinsn-Regular.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/atkinson/atkinsnmono-Regular.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/bbold-type1/bbold10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/bbold-type1/bbold7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (54 pages, 508285 bytes).
+Output written on main.pdf (54 pages, 510676 bytes).
 PDF statistics:
- 836 PDF objects out of 1000 (max. 8388607)
- 698 compressed objects within 7 object streams
- 202 named destinations out of 1000 (max. 500000)
- 629 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 842 PDF objects out of 1000 (max. 8388607)
+ 703 compressed objects within 8 object streams
+ 203 named destinations out of 1000 (max. 500000)
+ 637 words of extra memory for PDF output out of 10000 (max. 10000000)
 

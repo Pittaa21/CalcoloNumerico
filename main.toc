@@ -57,3 +57,4 @@
 \contentsline {subsection}{\numberline {7.1}Interpolazione}{47}{subsection.7.1}%
 \contentsline {subsubsection}{\numberline {7.1.1}Polinomi di Chebyshev}{53}{subsubsection.7.1.1}%
 \contentsline {subsection}{\numberline {7.2}Cambio base con QR}{54}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Cambio base con SVD}{54}{subsection.7.3}%
