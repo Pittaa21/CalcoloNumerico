@@ -2833,5 +2833,21 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         Allo stesso modo si può calcolare la matrice di valutazione: $\operatorname{Vand}_\Psi(x_0^{(\mathrm{eval})},\dots,x_n^{(\mathrm{eval})})$.
 
         \subsection{Cambio base con SVD}
-        
+        Con SVD si ha un funzionamento simile:
+        \[U\Sigma V^T=\operatorname{Vand}_\Phi(x_0,\dots,x_n)\]
+        con la differenza che si usa $\Sigma V^T$ come cambio di base, invece che $R$.
+
+        \begin{defi}{Formula di rappresentazione dell'errore di interpolazione}{}
+            Sia $f\in\mathcal C^{n+1}\left([a,b]\right)$, con $x_0,\dots,x_n\in[a,b]$ nodi di interpolazione distinti.
+            Per ogni $x\in(a,b)$ esiste $\xi_x\in[a,b]$, tale che:
+            \[E_nf(x):=f(x)-I_n[f](x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\]
+            Dove $w_n(x)=\Pi^n_{j=0}(x-x_j)$.
+        \end{defi}
+
+        \colorbox{yellow}{Dimostrazione}:Nel caso in cui $x\in\{x_0,\dots,x_n\}$ non abbiamo nulla da dimostrare dato che, per definizione
+        $f(x)=I_n[f]$ otteniamo $E_nf(x_i)=0$.\\
+        Suppongo quindi che $x\notin\{x_0,\dots,x_n\}$:
+        \begin{align*}
+            G(z)&:=E_nf(z)-\frac{E_nf(x)}{w_n(x)}w_n(z)\quad G\in\mathcal C^{n+1}([a,b])\\
+        \end{align*}
 \end{document}
