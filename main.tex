@@ -2474,6 +2474,8 @@ Questa procedura serve per:
 Vogliamo trovare quindi l'approssimazione $g$ di $f$ in modo che le operazioni sopra siano più accessibili dal punto di vista computazionale.
 Un metodo è l'\textbf{interpolazione}.
 \subsection{Interpolazione}
+L'interpolazione è un metodo per individuare nuovi punti nel piano cartesiano, partendo da un'insieme finito di dati.
+Molto spesso capita di avere un certo numero di punti del piano e si vuole trovare la funzione che passa per tutti i punti o nelle vicinanze.
 \begin{defi}{Interpolazione}{}
 Supponiamo di avere $\phi_0,\phi_1,\dots,\phi_n\in\mathcal C^0([a,b])$ e consideriamo lo spazio vettoriale generato, ossia:
 \[V=\operatorname{span}<\phi_0,\dots,\phi_1>\ := \ \{\phi\in\mathcal C^0\left([a,b]\right)\quad \phi(x)=\sum_{j=0}^{n}c_j\phi_j(x)\}\]
@@ -2814,7 +2816,7 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         a risolvere il sistema: $\operatorname{Vand}_\Phi(x_0,\dots,x_n)c=y$, usando ad esempio LU con pivoting parziale.
         È importante che la base $\Phi$ sia adatta, tale che $p(x)=\sum_{j=0}^{n}\phi_j(x)c_j$.\\
         Altrimenti, si affronta il problema di malcondizionamento di Vandermonde ($\operatorname{Cond}\left(\operatorname{Vand}(x_0,\dots,x_n)\right)>>1$) tramite varie strategie.
-        \subsection{Cambio base con QR}
+        \subsubsection{Cambio base con QR}
         Sia $QR=\operatorname{Vand}_\Phi(x_0,\dots,x_n)$, la fattorizzazione qr della matrice di interpolazione calcolata in aritmetica esatta.
         Allora abbiamo che $Q=\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}$ è ortogonale. Questa moltiplicazione si può interpretare come un cambio di base:
         \[Q_{i,j}=\left(\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}\right)_{i,j}=\sum_{h=0}^{n}\phi_h(x_i)(R^{-1})_{h,j}=:\psi_j(x_i)=:\left(\operatorname{Vand}_\Psi(x_0,\dots,x_n)\right)_{i,j}\]
@@ -2832,7 +2834,7 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         usando come termine noto $\operatorname{Vand}_\Phi(x_0,\dots,x_n)^T$.\\
         Allo stesso modo si può calcolare la matrice di valutazione: $\operatorname{Vand}_\Psi(x_0^{(\mathrm{eval})},\dots,x_n^{(\mathrm{eval})})$.
 
-        \subsection{Cambio base con SVD}
+        \subsubsection{Cambio base con SVD}
         Con SVD si ha un funzionamento simile:
         \[U\Sigma V^T=\operatorname{Vand}_\Phi(x_0,\dots,x_n)\]
         con la differenza che si usa $\Sigma V^T$ come cambio di base, invece che $R$.
@@ -2847,7 +2849,45 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         \colorbox{yellow}{Dimostrazione}:Nel caso in cui $x\in\{x_0,\dots,x_n\}$ non abbiamo nulla da dimostrare dato che, per definizione
         $f(x)=I_n[f]$ otteniamo $E_nf(x_i)=0$.\\
         Suppongo quindi che $x\notin\{x_0,\dots,x_n\}$:
-        \begin{align*}
-            G(z)&:=E_nf(z)-\frac{E_nf(x)}{w_n(x)}w_n(z)\quad G\in\mathcal C^{n+1}([a,b])\\
-        \end{align*}
+        \[G(z):=E_nf(z)-\frac{E_nf(x)}{w_n(x)}w_n(z)=f(z)-I_n[f](z)-w_n(z)\frac{E_nf(x)}{w_n(x)}\]
+        La funzione $G$ viene creata in modo che ci siano degli zeri in certi punti dove applicare il teorema di Rolle.\\
+        Posso notare che:
+        \begin{itemize}
+            \item $G\in\mathcal C^{n+1}([a,b])$, è data dalla somma algebrica di 
+            $f\in\mathcal{C}^{n+1},\ I_n[f]\in\mathcal P^n\subset\mathcal C^{(n+1)}\left([a,b]\right)$ e 
+            $w_n(z)\frac{E_nf(x)}{w_n(x)}\in\mathcal P^{n+1}\subset\mathcal C^{(n+1)}\left([a,b]\right)$.
+            \item $G(x)=0$, perchè l'espressione si semplifica quando $z=x$.
+            \item $G(x_i)=0$, per ogni $i=0,\dots,n$, infatti $E_n(x_i)=0$ per la condizione di interpolazione, mentre $w_n(x_i)=0$ per come è
+            definito il polinomio $w_n$.
+        \end{itemize}
+        Dato che $G\in\mathcal C^{(n+1)}\left([a,b]\right)$ ha $n+2$ zeri in $[a,b]$, per il teorema di Rolle, esistono $n+1$ zeri di $G'$.
+        Iterando il ragionameto $n+1$ volte posso provare che $G^{(n+1)}$ ha almeno uno zero in $[a,b]$. Quindi prendo,
+        $\xi_n\in[a,b]$ tale che $G^{(n+1)}(\xi_n)=0$.\\
+        Calcoliamo quindi $G^{(n+1)}$, prima però notiamo che:
+        \begin{itemize}
+            \item $\left(\frac{d}{dz}\right)^{n+1}E_nf(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\cdot f(\xi_x)-\left(\frac{d}{dz}\right)^{n+1}\cdot I_n[f](\xi_x)=f^{(n+1)}(\xi_x)$
+            \item $\left(\frac{d}{dz}\right)^{n+1}w_n(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\left(z^{n+1}+p_n(z)\right)|_{z=\xi_x}=(n+1)\left(\frac{d}{dz}\right)^nz^n|_{z=\xi_x}=(n+1)!$.
+            Questo perchè dato che $w_n(x)$ è il polinomio $(x-x_0)\cdot(x-x_1)\cdot\ \dots\ \cdot(x-x_n)$ allora il termine con grado massimo
+            sarà $x^{n+1}$ che se derivato $n+1$-volte porta ad avere $(n+1)!$.
+        \end{itemize}
+
+        Quindi abbiamo:
+        \[0=G^{(n+1)}(\xi_x)=f^{(n+1)}(\xi_x)-\frac{E_nf(x)}{w_n(x)}(n+1)!\]
+        A questo punto isolando $E_nf(x)$ otteniamo la definizione 35:
+        \[E_nf(x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\quad\checkmark\]
+
+        \subsection{Minimi Quadrati}
+        Si tratta di una tecnica di ottimizzazione, usata in alternativa all'interpolazione; che permette di trovare una funzione
+        che si avvicina il più possibile ad un insieme di dati.
+
+        Suppongo di avere dei dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$, e voler creare
+        un modello $x\mapsto\phi(x)$ con $\phi\in V$, ossia uno spazio di dimensione finita di funzioni continue su $[a,b]$.\\
+        Nel caso $m>>1$ e non si ha controllo sul posizionamento degli $x_i$, l'utilizzo dell'interpolazione, è
+        una pessima idea per:
+        \begin{itemize}
+            \item fenomeno di Runge
+            \item possibile rumore sui dati
+            \item mancanza di economia sul modello
+        \end{itemize}
+
 \end{document}
