@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1797112511.12782 "c:/Users/pitta/Documents/Latex/CalcoloNumerico/main.tex" "main.pdf" "main" 1797112515.54154 0
-  "c:/Users/pitta/Documents/Latex/CalcoloNumerico/main.tex" 1797112510 166801 d3bd549f6fd4451aeb4871db443892aa ""
+["pdflatex"] 1797187701.61271 "c:/Users/pitta/Documents/Latex/CalcoloNumerico/main.tex" "main.pdf" "main" 1797187706.60423 0
+  "c:/Users/pitta/Documents/Latex/CalcoloNumerico/main.tex" 1797187700 171353 5bcba3262fde57a2a708a9e84a4d67a0 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/atkinson/atkinsn_bbsfwk.enc" 1791182975 2857 21ad4dc471fdf21b7b4c9b6eb60e24e4 ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/atkinson/atkinsn_ghg2ik.enc" 1791182975 3174 0c6c5ae77c2a5f9bf266d3937ce3634b ""
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/atkinson/atkinsnmono_bbsfwk.enc" 1791182975 2840 18f449c2a472ce7209545c314406be19 ""
@@ -280,10 +280,10 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1791188796 5655996 795b756740562267ad2ae16e70168a76 ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1791188971 3668388 dcf9104d0d57282e45c8cd13829f83a2 ""
   "c:/texlive/2026/texmf.cnf" 1791188768 713 e69b156964470283e0530f5060668171 ""
-  "main.aux" 1797112515 8349 887ecbc0f5b700d52ee97759e5c45423 "pdflatex"
-  "main.out" 1797112515 11262 a20568d03b28080c8b50d383ddd4b26a "pdflatex"
-  "main.tex" 1797112510 166801 d3bd549f6fd4451aeb4871db443892aa ""
-  "main.toc" 1797112515 5685 3fa1849ec8c11fc4371b56820017bb3c "pdflatex"
+  "main.aux" 1797187706 8349 502f4c4f34e81e095ecfd8b8f14870ee "pdflatex"
+  "main.out" 1797187706 11262 a20568d03b28080c8b50d383ddd4b26a "pdflatex"
+  "main.tex" 1797187700 171353 5bcba3262fde57a2a708a9e84a4d67a0 ""
+  "main.toc" 1797187706 5685 3fa1849ec8c11fc4371b56820017bb3c "pdflatex"
   (generated)
   "main.aux"
   "main.log"

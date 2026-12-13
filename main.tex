@@ -2881,13 +2881,72 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         che si avvicina il più possibile ad un insieme di dati.
 
         Suppongo di avere dei dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$, e voler creare
-        un modello $x\mapsto\phi(x)$ con $\phi\in V$, ossia uno spazio di dimensione finita di funzioni continue su $[a,b]$.\\
+        un modello (funzione) $x\mapsto\phi(x)$ con $\phi\in V$, ossia uno spazio di dimensione finita di funzioni continue su $[a,b]$.\\
         Nel caso $m>>1$ e non si ha controllo sul posizionamento degli $x_i$, l'utilizzo dell'interpolazione, è
         una pessima idea per:
         \begin{itemize}
-            \item fenomeno di Runge
-            \item possibile rumore sui dati
-            \item mancanza di economia sul modello
+            \item fenomeno di Runge, ossia il polinomio interpolante può assumere valori inadeguati tra i dati.
+            \item possibile rumore sui dati, può amplificare l'errore.
+            \item mancanza di economia sul modello, ossia utilizzare una quantità più contenuta di parametri.
         \end{itemize}
 
+        \begin{defi}{Approssimazione ai minimi quadrati}{}
+            Considero i dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$ e $V$, sottospazio di dimensione $n$.
+            Voglio trovare $\phi^*\in V$ tale che:
+            \[\sum_{i=0}^{m}\left|\phi^*(x_i)-y_i\right|^2=\min_{\phi\in V}\sum_{i=0}^{m}\left|\phi(x_i)-y_i\right|^2\]
+        \end{defi}
+
+        Dato che $\phi^*\in V$, allora per ogni base $\Phi=\{\phi_0,\dots,\phi_n\}$ di $V$, esiste un unico $c^*\in\mathbb R^{n+1}$
+        tale che $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$. Riscriviamo quindi:
+        \[\sum_{i=0}^{m}\left(\sum_{j=0}^{m}c^*_j\phi_i(x)-y_i\right)^2=\min_{c\in\mathbb R^{n+1}}\sum_{i=0}^{m}\left(\sum_{j=0}^{n}c^*_j\phi_i(x)-y_i\right)^2\]
+        Corrisponde a:
+        \[\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*-y\right\|^2_2=\min_{c\in\mathbb R^{n+1}}\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c-y\right\|_2^2\]
+        Dove $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ è la matrice di \underline{Vandermonde rettangolare}: 
+        \[\operatorname{Vand}_\Phi(x_1,\dots,x_m)_{i,j}=v_j(x_i)\quad\text{detta anche Matrice di Vandermonde generalizzata}\]
+        In questo modo invece che una funzione troviamo un vettore, abbiamo dimostrato che risolvere il problema vuol dire:
+        \begin{itemize}
+            \item trovare $c^*\in\mathbb R^{n+1}$ che risolve ai minimi quadrati il sistema $\operatorname{Vand}_\Phi(x_1,\dots,x_m)c=y$.
+            \item definire $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$.
+        \end{itemize}
+        
+        \colorbox{yellow}{Osservazioni}:
+        \begin{itemize}
+            \item Il problema è ben posto se $m\ge n$ e $V$ ha rango massimo, per teorema delle proiezioni ortogonali.
+            \item Se vale tale condizione, allora $c^*$ è caratterizzato dalle equazioni normali
+            \[\operatorname{Vand}_\Phi(x_1,\dots,x_m)^T\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*=\operatorname{Vand}_\Phi(x_1,\dots,x_m)^Ty\]
+            che si possono risolvere direttamente o con QR o SVD.
+            \item Nel caso $V=\mathcal P^n,\ m\ge n$ e i punti $x_i$ sono a due a due distinti, allora per ogni sottoinsieme
+            di indici distinti la sottomatrice quadrata ottenuta da $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ prendendo le righe con indici $\{i_0,\dots,i_n\}$
+            ha determinante non nullo. Quindi $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ ha rango $n+1$.
+        \end{itemize}
+
+        \begin{theo}{Proiezioni ortogonali versione generale}{}
+            Sia $V$ un sottospazio di $\mathcal C^0\left([a,b]\right)$ di dimensione finita. Per esempio $V=\operatorname{span}_{\mathbb R}\{\phi_0,\dots,\phi_n\}$.
+            Prendiamo $(\cdot,\cdot):\ \mathcal C^0\left([a,b]\right)\times\mathcal C^0\left([a,b]\right)\to\mathbb R$, deve essere un'applicazione:\\
+            \begin{itemize}
+                \item bilineare
+                \item simmetrica
+                \item continua su $\left(\mathcal C^0\left([a,b]\right),\left\|\cdot\right\|_u\right)$, ossia:
+                \[\left|\left(f,g\right)\le c\left\|f\right\|_u\left\|g\right\|_u\right|\]
+                \item definita positiva su $V$, ossia se $(p,p)\ge 0$ e $(p,p)=0$ allora $p=0$\\
+            \end{itemize}
+            Tale che $(\cdot,\cdot)$ è definita come prodotto scalare su $V$.\\
+            Allora per ogni $f\in\mathcal C^0\left([a,b]\right)$ esiste un unica $\phi^*\in V$ tale che:
+            \[\boxed{\left(f-\phi^*,f-\phi^*\right)=\min_{\phi\in V}\left(f-\phi,f-\phi\right)}\]
+        \end{theo}
+        Inoltre $\phi^*$ è caratterizzato dalle equazioni normali, che dicono che l'errore è ortogonale allo spazio:
+        \[\left(f-\phi^*,\phi\right)=0\]
+        Fissando una base $\{v_0,\dots,v_n\}$ di $V$ posso imporre $\phi=v_i$ con $i$ da $0$ a $n$ ed ottengo:
+        \[(\phi^*,v_i)=(f,v_i)\]
+
+        \colorbox{yellow}{Osservazione}: Usando la \underline{bilinearità} di $(\cdot,\cdot)$, ottengo:
+        \[(f,v_i)=(\phi^*,v_i)=\left(\sum_{j=0}^{n}c_j^*v_j,v_i\right)=\sum_{j=0}^{n}(v_i,v_j)c_j^*=(Gc^*)_{i,}\]
+        Dove $G_{i,j}:=(v_i,v_j)$ (matrice gramiana) rispetto alla base $\{v_0,\dots,v_n\}$.
+
+        Se invece la base $\{v_0,\dots,v_n\}$ è ortonormale, allora si ottiene:
+        \[\phi^*(x)=\sum_{j=0}^{n}(f,v_j)v_j(x)\]
+
+        \begin{ex}{Esempio generale dei minimi quadrati pesati}{}
+            d
+        \end{ex}
 \end{document}
