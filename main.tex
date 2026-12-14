@@ -2965,4 +2965,17 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         \[\left\|\Pi\right\|:=\sup\frac{\left\|\Pi f\right\|_u}{\left\|f\right\|_u}\le\max\sum_{i=0}^{m}\left|\sum_{j=0}^{n}\psi_j(x_i)\psi_j(x)\right|w_i=:\Lambda_n\]
         Tramite questa stima si può scrivere una disuguaglianza alla Lebesgue
         \[\left\|f-\Pi f\right\|_u\le(1+\left\|\Pi\right\|)\min_{q\in V}\left\|f-q\right\|_u\le(1+\Lambda_n)\min_{q\in V}\left\|f-q\right\|_u\]
+
+        \subsubsection{Base ortonormale con QR}
+        Sia $\Phi=\{\phi_0,\dots,\phi_n\}$ una base di $V$, $x_i\in[a,b]$ e $w_i>0$, scelti
+        in modo che $(f,g)=\sum_{k=0}^{m}f(x_k)g(x_k)w_k$ definisce un prodotto scalare su $V$.
+        Siano $x_i^{(\mathrm{eval})}\ i=0,\dots,M>>m$ punti di valutazione.\\
+        Pongo $W=\operatorname{diag}(\sqrt{w_0},\dots,\sqrt{w_m})\operatorname{Vand}_\Phi(x_0,\dots,x_m)$ in modo che Gramiano ($G$) che rappresenta 
+        il prodotto nella base $\Phi$, risulti:
+        \[G=W^TW\]
+        Ora sia $W=QR$ la fattorizzazione QR, dato che $W$ ha $n+1$ colonne linearmente indipendenti, abbiamo:
+        \[W=QR=Q_0R_0\]
+
+        \section{Quadratura Numerica}
+
 \end{document}
