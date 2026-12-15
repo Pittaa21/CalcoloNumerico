@@ -2975,6 +2975,36 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
         \[G=W^TW\]
         Ora sia $W=QR$ la fattorizzazione QR, dato che $W$ ha $n+1$ colonne linearmente indipendenti, abbiamo:
         \[W=QR=Q_0R_0\]
+        Dove $Q_0$ rappresenta le prime $n+1$ colonne di $Q$ e $R_0$ le prime righe di $R$.
+        La matrice di valutazione $\operatorname{Vand}_\Psi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ si ottiene moltiplicando a destra $\operatorname{Vand}_\Phi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ per $R_0^{-1}$.
+
+        \subsubsection{Base ortonormale con SVD}
+        Usando le stesse ipotesi di QR, consideriamo la fattorizzazione:
+        \[W=U\Sigma V^T=U_0\Sigma_0 V^T\]
+        Dove $U_0$ rappresenta le prime $n+1$ colonne di $U$ e $\Sigma_0$ le prime righe di $\Sigma$.
+        Questa volta invece che $R_0^{-1}$ si usa $\left(\Sigma_0V^T\right)^{-1}=V\Sigma_0^{-1}$.
+
+        Per quanto riguarda la gestione del malcondizionamento, nel caso in cui la base $\Phi$ è inadatta
+        al prodotto scalare, conviene fare un cambio di base per abbassare il condizionamento del problema e successivamente
+        ricalcolare le fattorizzazioni e il cambio di base. In questo modo si hanno basi ortonormali a precisione di macchina.
+        
+        \begin{theo}{Calcolo dell'approssimante}{}
+            Se le matrici di Vandermonde sono state calcolate sulla base $\Psi$ nei punti $x_k\ k=0,\dots,m$
+            che sui punti di valutazione $x_i^{\mathrm{eval}}$, il calcolo dell'approssimante diventa il prodotto matrice vettore:
+            \[\begin{pmatrix}
+                \Pi f\left(x_0^{(\mathrm{eval})}\right)\\
+                \vdots\\
+                \Pi f\left(x_M^{(\mathrm{eval})}\right)
+            \end{pmatrix}=P\begin{pmatrix}
+                f(x_0)\\
+                \vdots\\
+                f(x_m)
+            \end{pmatrix}\]
+            Con \[P:=\operatorname{Vand}_\Psi\left(x_0^{(\mathrm{eval})},\dots,x_M^{(\mathrm{eval})}\right)\operatorname{Vand}_\Psi\left(x_0,\dots,x_m\right)^T\operatorname{diag}\left(w_0,\dots,w_m\right)\]
+        \end{theo}
+        \colorbox{yellow}{Nota}:
+        Dalla definizione di norma indotta, e dal fatto che la norma infinito 
+
 
         \section{Quadratura Numerica}
 

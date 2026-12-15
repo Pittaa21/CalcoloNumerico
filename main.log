@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  14 DEC 2026 17:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.30)  15 DEC 2026 15:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1106,7 +1106,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 2931--2932
 
  []
 
-[56] [57] (./main.aux)
+[56]
+Overfull \hbox (40.8834pt too wide) in paragraph at lines 2977--2980
+\T1/atkinsn-LF/m/n/10 Dove $\OML/cmm/m/it/10 Q[]$ \T1/atkinsn-LF/m/n/10 rap-p-re-senta le prime $\OML/cmm/m/it/10 n \OT1/cmr/m/n/10 + 1$ \T1/atkinsn-LF/m/n/10 colonne di $\OML/cmm/m/it/10 Q$ \T1/atkinsn-LF/m/n/10 e $\OML/cmm/m/it/10 R[]$ \T1/atkinsn-LF/m/n/10 le prime righe di $\OML/cmm/m/it/10 R$\T1/atkinsn-LF/m/n/10 . La ma-trice di va-l-u-tazione $[][] []$
+ []
+
+[57] [58] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1116,21 +1121,21 @@ L3 programming layer <2026-01-19>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 54ADC8A84198828FD896255A8E28E62D;11596.
+(rerunfilecheck)             Checksum: 2598E519E156CB040BCA4403E268F5E0;11793.
  ) 
 Here is how much of TeX's memory you used:
- 39638 strings out of 469515
- 932949 string characters out of 5470806
+ 39643 strings out of 469515
+ 933027 string characters out of 5470806
  1519658 words of memory out of 5000000
- 67430 multiletter control sequences out of 15000+600000
+ 67432 multiletter control sequences out of 15000+600000
  764082 words of font info for 97 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  116i,22n,121p,779b,1962s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/atkinson/atkinsn-Bold.pfb></usr/share/texmf-dist/fonts/type1/public/atkinson/atkinsn-Regular.pfb></usr/share/texmf-dist/fonts/type1/public/atkinson/atkinsnmono-Regular.pfb></usr/share/texmf-dist/fonts/type1/public/bbold-type1/bbold10.pfb></usr/share/texmf-dist/fonts/type1/public/bbold-type1/bbold7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (57 pages, 524847 bytes).
+Output written on main.pdf (58 pages, 527733 bytes).
 PDF statistics:
- 877 PDF objects out of 1000 (max. 8388607)
- 735 compressed objects within 8 object streams
- 214 named destinations out of 1000 (max. 500000)
- 661 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 891 PDF objects out of 1000 (max. 8388607)
+ 748 compressed objects within 8 object streams
+ 217 named destinations out of 1000 (max. 500000)
+ 669 words of extra memory for PDF output out of 10000 (max. 10000000)
 
