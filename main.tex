@@ -3016,5 +3016,40 @@ Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
             Per la dimostrazione basta guardare la prima parte della lez.19 del prof, ma non credo serva.
 
         \section{Quadratura Numerica}
+        Serve per risolvere il problema: $f\in\mathcal C^0\left([a,b]\right)$ e voglio calcolare/approssimare $\int_{a}^{b}f(x)dx$ con $-\infty<a<b<+\infty$.
+        Questo problema è ben definito e ben condizionato, perchè se prendiamo $\widetilde{f}\in\mathcal C^0\left([a,b]\right)$ e calcoliamo la differenza:
+        \begin{align*}
+        &\left|\int_{a}^{b}f\cdot dx-\int_{a}^{b}\widetilde{f}\cdot dx\right|\underset{\text{uso linearità}}{=}\left|\int_{a}^{b}\left(f-\widetilde{f}\right)(x)\cdot dx\right|\\
+            &\underset{\text{porto dentro il modulo}}{\le}\int_{a}^{b}\underbrace{\left|f-\widetilde{f}\right|}_{\le\left\|f-\widetilde{f}\right\|_u}(x)\cdot dx\le\int_{a}^{b}\left\|f-\widetilde{f}\right\|_u\cdot dx=(b-a)\left\|f-\widetilde{f}\right\|_u
+        \end{align*}
+        Quindi il condizionamento globale assoluto del problema corrisponde alla lunghezza dell'intervallo ossia $b-a$.
+        
+        Per \textbf{quadratura} (cubatura) si intende l'approssimazione:
+        \[\int_{a}^{b}f(x)\cdot dx\approx\sum_{i=0}^{n}f(x_i)w_i\quad x_i\in[a,b]\]
+        Dove $w_i$ sono i pesi e $x_i$ sono i nodi. La quadratura si indica con $Q_{x,w}(f)$.
+
+        Il problema di partenza era ben condizionato, ma devo vedere su questa approssimazione amplifica gli errori che possono essere in $f$. Calcolo quindi la stabilità di $Q_{x,w}(f)$:
+        \begin{align*}
+            &\left|Q_{x,w}(f)-Q_{x,w}(\widetilde{f})\right|=\left|\sum_{i=0}^{n}f(x_i)w_i-\sum_{i=0}^{n}\widetilde{f}(x_i)w_i\right|=\left|\sum_{i=0}^{n}\left(f(x_i)-\widetilde{f}(x_i)\right)w_i\right|\\
+            &\le\sum_{i=0}^{n}\left|f(x_i)-\widetilde{f}(x_i)\right|\cdot|w_i|\le\left\|f-\widetilde{f}\right\|_u\sum_{i=0}^{n}|w_i|
+        \end{align*}
+        Se suppongo che la formula sia esatta sulle costanti, ossia\[\int_{a}^{b}c\cdot dx=Q_{x,w}(c)\Rightarrow\sum_{i=0}^{n}w_i=\int_{a}^{b}1\cdot dx=(b-a)\]
+        Quindi:
+        \begin{align*}
+            &=\left\|f-\widetilde{f}\right\|_u\cdot(b-a)\cdot\underbrace{\frac{\sum_{i=0}^{n}|w_i|}{b-a}}_{\text{fattore di stabilità }\ge 1}
+        \end{align*}
+        Il fattore di stabilità è $1$ se $w_i\ge0\ \forall i$. Se invece ho pesi negativi, allora posso avere fattori di stabilità anche molto grandi.\\
+        Questo implica che vogliamo formule con pesi positivi (o pochi pesi negativi), perchè se si sbaglia nella valutazione di $f$,
+        questa stima dice che il numero ottenuto, amplifica l'errore ottenuto dall'integrazione con il fattore di stabilità.
+
+        \subsection{Formule di Quadratura}
+            \begin{itemize}
+                \item [\checkmark] Formule interpolatorie\[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
+                \item [\checkmark] Formule interpolatorie composte\[\int_{a}^{b}f\cdot dx=\sum_{k=0}^{m}\int_{a_k}^{b_k}f\cdot dx\approx\sum_{k=0}^{m}\int_{a_k}^{b_k}I_nf\cdot dx\]
+                \item Formule Gaussiane si basano sul mettere i nodi sugli zeri di un particolare polinomio ortogonale
+                \item Altre tecniche sono: adattive/iterative, estrapolazione e asintotiche
+            \end{itemize}
+
+        \subsection{Formule interpolatorie semplici}
             
 \end{document}
