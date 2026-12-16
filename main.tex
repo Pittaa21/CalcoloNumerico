@@ -2270,10 +2270,10 @@ risoluzione di equazioni non lineari. Viene usato in alternativa al \textbf{meto
     Suppongo che $f\in\mathcal{C}^2\left([a,b]\right),\ x^*\in]a,b[$ \textbf{radice semplice}. Allora
     $\exists\delta>0$ tale che $\forall x_0\in[x^*-\delta, x^*+\delta]$, intorno $I$ di $x^*$ per cui, per ogni $x^{(0)}\in I$ vale:\\
     \begin{itemize}
-        \item Il metodo di Newton è ben definito per qualsiasi $k\in\mathbb N$ 
+        \item Il metodo di Newton è ben definito per qualsiasi $k\in\mathbb N$
         \item Il metodo è convergente, \large$\lim_kx^{(k)}= x^*$\normalsize
         \item La convergenza è quadratica, vale:
-        \[\underset{k\to+\infty}{\lim}\frac{\left|x^{(k+1)}-x^*\right|}{\left|x^{(k)}-x^*\right|^2}=\frac{f''(x^*)}{2f'(x^*)}\]
+              \[\underset{k\to+\infty}{\lim}\frac{\left|x^{(k+1)}-x^*\right|}{\left|x^{(k)}-x^*\right|^2}=\frac{f''(x^*)}{2f'(x^*)}\]
     \end{itemize}
     Dove $e_k=\left|x^{(k)}-x^*\right|$, ossia $e_{k+1}\approx Ce_k^2$
 \end{theo}
@@ -2291,7 +2291,7 @@ risoluzione di equazioni non lineari. Viene usato in alternativa al \textbf{meto
      & 0= f\left(x^*\right)=f(x^k)+f'(x^k)(x^*-x^k)+\frac{f''\left(\xi_k\right)}{2}\left(x^*-x^k\right)^2\quad\text{con }\xi_k\in\overline{x^*\ x^k} \\
      & \text{Raccolgo }f'(x^k)                                                                                                                       \\
      & 0=\underbrace{\frac{f(x^k)}{f'(x^k)}-x^k}_{\text{def metodo}=x^{k+1}}+x^*+\frac{f''\left(\xi_k\right)}{2}\left(x^*-x^k\right)^2               \\
-     & \text{Usando la definizione del metodo di Newton ottengo:}\\
+     & \text{Usando la definizione del metodo di Newton ottengo:}                                                                                    \\
      & x^{k+1}-x^*=\boxed{\frac{f''\left(\xi_k\right)}{2}\left(x^*-x^k\right)^2}\ \circledast
 \end{align*}
 Posso se $x^k$ è sufficientemente vicino a $x^*$ tale che $f'(x^*)\ne0$ (ipotesi radice semplice) allora prendo
@@ -2316,8 +2316,8 @@ Se $\xi_k\in\overline{x^k\ x^*}$ allora anche:
          & f\in\mathcal{C}^2\Rightarrow f''\left(\xi_k\right)\to f''\left(x^*\right) \\
          & f\in\mathcal{C}^1\Rightarrow f'\left(\xi_k\right)\to f'\left(x^*\right)
     \end{cases}\]
-    Questa convergenza è detta \textbf{quadratica}, perchè abbiamo: \[\lim_{k\to\infty}C\left|e_k^2\right|=e_{k+1}\quad\Rightarrow\quad\lim_{k\to\infty}\frac{\left|e_{k+1}\right|}{\left|e_k^2\right|}\]
-    Dove $C$ è una costante.
+Questa convergenza è detta \textbf{quadratica}, perchè abbiamo: \[\lim_{k\to\infty}C\left|e_k^2\right|=e_{k+1}\quad\Rightarrow\quad\lim_{k\to\infty}\frac{\left|e_{k+1}\right|}{\left|e_k^2\right|}\]
+Dove $C$ è una costante.
 
 \subsection{Criteri di arresto}
 Un algoritmo come quello di Newton non può continuare all'infinito, serve quindi un \textbf{criterio di arresto}.
@@ -2336,8 +2336,8 @@ Il criterio da solo non è \textbf{affidabile}.
 \end{theo}
 Nel caso di Newton questo criterio corrisponde al "passo":
 \begin{align*}
-    &x^{k+1}=x^k-\frac{f(x^k)}{f'(x^k)}\\
-    &\left|x^{k+1}-x^k\right|=\frac{\left|f(x^k)\right|}{\left|f'(x^k)\right|}=\left|S_k\right|\quad\text{step o scarto}
+     & x^{k+1}=x^k-\frac{f(x^k)}{f'(x^k)}                                                                                  \\
+     & \left|x^{k+1}-x^k\right|=\frac{\left|f(x^k)\right|}{\left|f'(x^k)\right|}=\left|S_k\right|\quad\text{step o scarto}
 \end{align*}
 
 \begin{theo}{Criterio dello Step}{}
@@ -2348,7 +2348,7 @@ Nel caso di Newton questo criterio corrisponde al "passo":
 
 Stimiamo l'errore:
 \begin{align*}
-    &e_k=\left|x^k-x^*\right|=C\left|x^k-x^{k-1}\right|^2=CS^2_{k-1}\quad e_k\approx S^2_{k-1}
+     & e_k=\left|x^k-x^*\right|=C\left|x^k-x^{k-1}\right|^2=CS^2_{k-1}\quad e_k\approx S^2_{k-1}
 \end{align*}
 Dove $C$ è una costante che corrisponde a: \large$\frac{\left|f''(\eta_k)\right|}{2\left|f'(\xi_k)\right|}$\normalsize
 
@@ -2375,27 +2375,27 @@ Consideriamo il caso in cui abbiamo: $x^*\in[a,b]\quad f(x^*)=0=f'(x^*)\quad f''
 \[x^{k+1}-x^*=g\left(x^k\right)-x^*=\underbrace{g\left(x^*\right)+g'(x^*)\left(x^k-x^*\right)+\frac{g''\left(\xi_k\right)}{2}\left(x^k-x^*\right)^2}_{\text{sviluppo Taylor centrato in } x^*}-x^*\]
 Dato che $g'(x^*)=0$, allora si ha che:
 \begin{align*}
-    &x^{k+1}-x^*=\frac{g\left(\xi_k\right)}{2}\left(x^k-x^*\right)^2\\
-    &\boxed{\frac{\left|e^{k+1}\right|}{\left|e^k\right|^2}=\frac{\left|g''\left(\xi_k\right)\right|}{2}\underset{\text{se vale conv}}{\longrightarrow}\frac{\left|g''\left(x^*\right)\right|}{2}}
+     & x^{k+1}-x^*=\frac{g\left(\xi_k\right)}{2}\left(x^k-x^*\right)^2                                                                                                                               \\
+     & \boxed{\frac{\left|e^{k+1}\right|}{\left|e^k\right|^2}=\frac{\left|g''\left(\xi_k\right)\right|}{2}\underset{\text{se vale conv}}{\longrightarrow}\frac{\left|g''\left(x^*\right)\right|}{2}}
 \end{align*}
 
 Generalizzando:
 \begin{align*}
-    &g(x^*)=x^*\\
-    &g'(x^*)=g''(x^*)\dots = g^{(l-1)(x^*)=0,\quad g^{(l)}\ne0}\\
-    &\lim_{k\to+\infty}\frac{\left|e^{k+1}\right|}{\left|e^k\right|^l}=\frac{\left|g^{(l)}(x^*)\right|}{e!}
+     & g(x^*)=x^*                                                                                             \\
+     & g'(x^*)=g''(x^*)\dots = g^{(l-1)(x^*)=0,\quad g^{(l)}\ne0}                                             \\
+     & \lim_{k\to+\infty}\frac{\left|e^{k+1}\right|}{\left|e^k\right|^l}=\frac{\left|g^{(l)}(x^*)\right|}{e!}
 \end{align*}
 
 Possiamo perciò, riscrivere Newton come:
 \[g(x):=x-\frac{f(x)}{f'(x)}\qquad\begin{cases}
-    &x^{(0)}\quad\text{dato}\\
-    &x^{(k+1)}=g(x^{(k)})
-\end{cases}\]
+         & x^{(0)}\quad\text{dato} \\
+         & x^{(k+1)}=g(x^{(k)})
+    \end{cases}\]
 
 Di conseguenza:
 \[g'(x)=1-\frac{f'(x)f'(x)-f(x)f''(x)}{\left(f'(x)\right)^2}=\frac{ff''}{\left(f'\right)^2}(x)\]
 Se $x^*$ è una radice semplice, allora $x^*=x^*-\frac{f(x^*)}{f'(x^*)}$, se $f'(x^*)\ne0\ \Rightarrow\ f(x^*)=0$. Inoltre $g'(x^*)=0$.
-Questo dice che se la radice è semplice si ha convergenza almeno quadratica. 
+Questo dice che se la radice è semplice si ha convergenza almeno quadratica.
 
 La prima parte della dimostrazione del metodo di Newton permette di notare che: $\exists\ \delta>0$ tale che $g\left([x_0-\delta,x_0+\delta]\right)\subseteq[x_0-\delta,x_0+\delta]$
 
@@ -2407,10 +2407,10 @@ La prima parte della dimostrazione del metodo di Newton permette di notare che: 
 Quindi se scelgo il più piccolo tra questi due punti, ottengo un intervallo in cui valgono le ipotesi del lemma delle contrazioni 2 (Teorema 10).
 
 \begin{defi}{Radice multipla}{}
-Una radice ha molteplicità $m$ quando:\[f(x^*)=0\]
-e
-\[f'(x^*)=f''(x^*)\dots = f^{(m-1)}(x^*)=0\quad f^{(m)}(x^*)\ne0\]
-ossia la funzione ha le prime $m-1$ derivate che si annullano.
+    Una radice ha molteplicità $m$ quando:\[f(x^*)=0\]
+    e
+    \[f'(x^*)=f''(x^*)\dots = f^{(m-1)}(x^*)=0\quad f^{(m)}(x^*)\ne0\]
+    ossia la funzione ha le prime $m-1$ derivate che si annullano.
 \end{defi}
 \hspace{10pt}
 \begin{theo}{Convergenza locale per radici multiple}{}
@@ -2425,25 +2425,25 @@ ossia la funzione ha le prime $m-1$ derivate che si annullano.
 Adesso voglio dimostrare che Newton converge per un punto sufficientemente vicino alla radice.
 Per far ciò mostriamo che: $g(x^*)=x^*$ e $\left|g'(x^*)\right|<1$.
 \begin{align*}
-    &g(x)=\begin{cases}
-        &x-\frac{f(x)}{f'(x)}\quad\text{se }x\ne x^*\\
-        &x^*\quad\text{se }x=x^*
-    \end{cases}\\
-    &f(x)=\underbrace{f(x^*)+f'(x^*)(x-x^*)}_0+\frac{f''(\xi)}2(x-x^*)^2\qquad \xi,\eta\in\overline{x\ x^*}\\
-    &f'(x)=\underbrace{f'(x^*)}_0+f''(\eta)(x-x^*)\\
-    &\frac{f(x)}{f'(x)}=\frac{f''(\xi)(x-x^*)^2}{2f''(\eta)(x-x^*)}=\frac{f''(\xi)}{2f''(\eta)}(x-x^*)
+     & g(x)=\begin{cases}
+                 & x-\frac{f(x)}{f'(x)}\quad\text{se }x\ne x^* \\
+                 & x^*\quad\text{se }x=x^*
+            \end{cases}                                                    \\
+     & f(x)=\underbrace{f(x^*)+f'(x^*)(x-x^*)}_0+\frac{f''(\xi)}2(x-x^*)^2\qquad \xi,\eta\in\overline{x\ x^*} \\
+     & f'(x)=\underbrace{f'(x^*)}_0+f''(\eta)(x-x^*)                                                          \\
+     & \frac{f(x)}{f'(x)}=\frac{f''(\xi)(x-x^*)^2}{2f''(\eta)(x-x^*)}=\frac{f''(\xi)}{2f''(\eta)}(x-x^*)
 \end{align*}
 \begin{align*}
-    &\text{Continuità di $g$}\\
-    &x^*=\lim_{x\to x^*}\underbrace{x-\frac{f''(\xi)}{2f''(\eta)}(x-x^*)}_{g(x)}=x^*\\
-    &\frac{f''(\xi)}{2f''(\eta)}\quad\text{Converge a }\to\quad\frac{f''(x^*)}{2f''(x^*)}\in\mathbb{R}\quad\Rightarrow\quad\frac{f''(\xi)}{2f''(\eta)}(x-x^*)\to 0
+     & \text{Continuità di $g$}                                                                                                                                      \\
+     & x^*=\lim_{x\to x^*}\underbrace{x-\frac{f''(\xi)}{2f''(\eta)}(x-x^*)}_{g(x)}=x^*                                                                               \\
+     & \frac{f''(\xi)}{2f''(\eta)}\quad\text{Converge a }\to\quad\frac{f''(x^*)}{2f''(x^*)}\in\mathbb{R}\quad\Rightarrow\quad\frac{f''(\xi)}{2f''(\eta)}(x-x^*)\to 0
 \end{align*}
 Adesso dobbiamo guardare che la derivata sia minore di 1:
 \begin{align*}
-    &g'(x)=1-\frac{\left(f'(x)\right)^2-f''(x)f(x)}{\left(f'(x)\right)^2}=\frac{f(x)f''(x)}{\left(f'(x)\right)^2}\\
-    &\text{Sostituisco $f(x)$ e $f'(x)$ con i valori calcolati in precedenza e ottengo:}\\
-    &g'(x)=\frac{f''(x)\cdot f''(\xi)\left(x-x^*\right)^2}{2\left(f''(\eta)\right)^2\left(x-x^*\right)^2}=\frac{1}{2}\cdot\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2}\\
-    &\lim_{x\to x^*}g'(x)=\frac{1}{2}\lim_{x\to x^*}\underbrace{\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2}}_1=\boxed{\frac{1}{2}<1}
+     & g'(x)=1-\frac{\left(f'(x)\right)^2-f''(x)f(x)}{\left(f'(x)\right)^2}=\frac{f(x)f''(x)}{\left(f'(x)\right)^2}                                                               \\
+     & \text{Sostituisco $f(x)$ e $f'(x)$ con i valori calcolati in precedenza e ottengo:}                                                                                        \\
+     & g'(x)=\frac{f''(x)\cdot f''(\xi)\left(x-x^*\right)^2}{2\left(f''(\eta)\right)^2\left(x-x^*\right)^2}=\frac{1}{2}\cdot\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2} \\
+     & \lim_{x\to x^*}g'(x)=\frac{1}{2}\lim_{x\to x^*}\underbrace{\frac{f''(x)\cdot f''(\xi)}{\left(f''(\eta)\right)^2}}_1=\boxed{\frac{1}{2}<1}
 \end{align*}
 Abbiamo trovato che la mappa di iterazione di Newton è ben posta anche con radice \underline{doppia} isolata e in un intervallo vicino a tale punto.\\
 In questo modo più il lemma delle contrazioni 2°, abbiamo dimostrato la conv. locale per radici multiple.
@@ -2454,7 +2454,7 @@ Se il costo di calcolo della derivatà è molto elevato, si possono usare delle 
     \begin{itemize}
         \item $f'(x^k)\approx f'(x^*)\forall k$ \textbf{tangente fissa}, in questo modo si elimina la convergenza quadrata, ma si ha quella lineare.
         \item $f'(x^k)\approx \frac{f(x_1)-f(x_0)}{x_1-x_0}$ \textbf{secante fissa}, ossia faccio un rapporto incrementale tra due $x$ non troppo distanti e vicine tra loro.
-        Anche qui si ha convergenza lineare.
+              Anche qui si ha convergenza lineare.
         \item $f'(x^k)\approx \frac{f(x^k)-f(x^{k-1})}{x_k-x_{k-1}}$ \textbf{secante variabile}, ha ordine di convergenza locale $\rho=\frac{1+\sqrt 5}{2}\approx 1.6$.
     \end{itemize}
 \end{defi}
@@ -2477,20 +2477,20 @@ Un metodo è l'\textbf{interpolazione}.
 L'interpolazione è un metodo per individuare nuovi punti nel piano cartesiano, partendo da un'insieme finito di dati.
 Molto spesso capita di avere un certo numero di punti del piano e si vuole trovare la funzione che passa per tutti i punti o nelle vicinanze.
 \begin{defi}{Interpolazione}{}
-Supponiamo di avere $\phi_0,\phi_1,\dots,\phi_n\in\mathcal C^0([a,b])$ e consideriamo lo spazio vettoriale generato, ossia:
-\[V=\operatorname{span}<\phi_0,\dots,\phi_1>\ := \ \{\phi\in\mathcal C^0\left([a,b]\right)\quad \phi(x)=\sum_{j=0}^{n}c_j\phi_j(x)\}\]
+    Supponiamo di avere $\phi_0,\phi_1,\dots,\phi_n\in\mathcal C^0([a,b])$ e consideriamo lo spazio vettoriale generato, ossia:
+    \[V=\operatorname{span}<\phi_0,\dots,\phi_1>\ := \ \{\phi\in\mathcal C^0\left([a,b]\right)\quad \phi(x)=\sum_{j=0}^{n}c_j\phi_j(x)\}\]
 
-Voglio trovare $\phi\in V$ tale che
-\[\phi(x_i)=y_i\quad i=0,\dots,n\]
-Una tale $\phi$ si dice che \underline{interpola i valori $y_i$} (funzione $f$) sui nodi $x_0,\dots,x_n$
+    Voglio trovare $\phi\in V$ tale che
+    \[\phi(x_i)=y_i\quad i=0,\dots,n\]
+    Una tale $\phi$ si dice che \underline{interpola i valori $y_i$} (funzione $f$) sui nodi $x_0,\dots,x_n$
 \end{defi}
 \hspace{10pt}
 \begin{ex}{Applicazione Interpolazione}{}
     \begin{itemize}
         \item Interpolazione polinomiale $V=\mathcal P^n$ polinomio di grado al più $n$
-        \[\mathcal P^n=\operatorname{span}<x_j,\ j\in\{0,\dots,n\}>\]
+              \[\mathcal P^n=\operatorname{span}<x_j,\ j\in\{0,\dots,n\}>\]
         \item Interpolazione trigonometrica invece che $[a,b]$ si usa $[0,2\pi]$
-        \[V=\operatorname{span}<e^{2\pi ikx},\ k\in\{-n,\dots,0,\dots,n\}> \]
+              \[V=\operatorname{span}<e^{2\pi ikx},\ k\in\{-n,\dots,0,\dots,n\}> \]
     \end{itemize}
 \end{ex}
 
@@ -2498,45 +2498,45 @@ Il problema di interpolazione è lineare perchè:
 \[\phi(x)=\sum_{j=0}^{n}\phi_j(x)c_j\]
 Condizioni di interpolazione $\phi(x_i)=y_i\quad i=0,\dots,n$:
 \begin{align*}
-    &\sum_{j=0}^{n}\phi_j(x_0)c_j=y_0\\
-    &\sum_{j=0}^{n}\phi_j(x_1)c_j=y_1\\
-    &\vdots\\
-    &\sum_{j=0}^{n}\phi_j(x_n)c_j=y_n
+     & \sum_{j=0}^{n}\phi_j(x_0)c_j=y_0 \\
+     & \sum_{j=0}^{n}\phi_j(x_1)c_j=y_1 \\
+     & \vdots                           \\
+     & \sum_{j=0}^{n}\phi_j(x_n)c_j=y_n
 \end{align*}
 Lo scrivo come sistema $Ac=b$
 \[C=\begin{pmatrix}
-    c_0\\
-    \vdots\\
-    c_n
-\end{pmatrix}\quad b=\begin{pmatrix}
-    y_0\\
-    \vdots\\
-    y_n
-\end{pmatrix}\quad A=\begin{pmatrix}
-    \phi_0(x_0)&\dots&\phi_n(x_0)\\
-    \vdots&\vdots&\vdots\\
-    \phi_0(x_n)&\dots&\phi_n(x_n)
-\end{pmatrix}=\left(\phi_j(x_i)\right)_{i,j=0,\dots,n}\]
+        c_0    \\
+        \vdots \\
+        c_n
+    \end{pmatrix}\quad b=\begin{pmatrix}
+        y_0    \\
+        \vdots \\
+        y_n
+    \end{pmatrix}\quad A=\begin{pmatrix}
+        \phi_0(x_0) & \dots  & \phi_n(x_0) \\
+        \vdots      & \vdots & \vdots      \\
+        \phi_0(x_n) & \dots  & \phi_n(x_n)
+    \end{pmatrix}=\left(\phi_j(x_i)\right)_{i,j=0,\dots,n}\]
 
 Se $A$ è invertibile, allora $\forall \begin{pmatrix}
-    y_0\\
-    \vdots\\
-    y_n
-\end{pmatrix}\in\mathbb R^{n+1}\ \exists$ unica $\phi$ interpolante.\\
+        y_0    \\
+        \vdots \\
+        y_n
+    \end{pmatrix}\in\mathbb R^{n+1}\ \exists$ unica $\phi$ interpolante.\\
 \colorbox{yellow}{Nota}: l'invertibilità dipende da $\{x_0,\dots,x_n\}$ e $\{\phi_0,\dots,\phi_n\}$.
 \begin{defi}{Mattrice di Vandermonde}{}
-Se $\phi_0\dots\phi_n=\{x_0\dots x_n\}$ e $V=\mathcal P^n$ spazio dei polinomi di grado $\le n$. Allora:
-\[A=\begin{pmatrix}
-    1&x_0&x_0^2&\dots&x_0^n\\
-    \vdots&&&&\vdots\\
-    1&x_n&x_n^2&\dots&x_n^n
-\end{pmatrix}\qquad\text{Matrice di Vandermonde monomiale}\]
+    Se $\phi_0\dots\phi_n=\{x_0\dots x_n\}$ e $V=\mathcal P^n$ spazio dei polinomi di grado $\le n$. Allora:
+    \[A=\begin{pmatrix}
+            1      & x_0 & x_0^2 & \dots & x_0^n  \\
+            \vdots &     &       &       & \vdots \\
+            1      & x_n & x_n^2 & \dots & x_n^n
+        \end{pmatrix}\qquad\text{Matrice di Vandermonde monomiale}\]
 
-La \textbf{Matrice di Vandermonde} ha quindi le righe che partono da 1, in progressione geometrica: $a_{i,j}=a_i^{j-1}$.
+    La \textbf{Matrice di Vandermonde} ha quindi le righe che partono da 1, in progressione geometrica: $a_{i,j}=a_i^{j-1}$.
 \end{defi}
 \vspace{10pt}
 \begin{theo}{Invertibilità Vandermonde}{}
-    La matrice di Vandermonde su $n+1$ punti è invertibile se e solo se, tutti i punti sono \underline{distinti}. 
+    La matrice di Vandermonde su $n+1$ punti è invertibile se e solo se, tutti i punti sono \underline{distinti}.
     Inoltre:\[\det A=\Pi_{i=0}^{n-1}\Pi^n_{j=i+1}\left(x_j-x_i\right)\]
 
     $\Pi$ è come la sommatoria, ma si fanno i prodotti (\textbf{produttoria}).
@@ -2548,55 +2548,55 @@ La \textbf{Matrice di Vandermonde} ha quindi le righe che partono da 1, in progr
 \end{itemize}
 
 \begin{align*}
-    &A^{(1)}=\begin{pmatrix}
-        1&x_0&x_0^2&\dots&x_0^n\\
-        1&x_1&x_1^2&\dots&x_1^n\\
-        \vdots\\
-        1&x_n&x_n^2&\dots&x_n^n\\
-    \end{pmatrix}\quad\text{sottraggo ad ogni colonna la precedente moltiplicata per $x_0$}\\\\
-    &\text{Quindi ad ogni colonna svolgo la moltiplicazione tranne per la prima, dato che non ha la precedente, la lascio invariata}\\\\
-    &\widetilde{A}^{(1)}=\begin{pmatrix}
-        1&x_0-x_0&x_0^2-x_0^2&\dots&x_0^n-x_0^n\\
-        \vdots&x_1-x_0&x_1^2-x_1x_0&\dots&x_1^n-x_1^{n-1}x_0\\
-        \vdots&\vdots&\vdots&&\vdots\\
-        1&x_n-x_0&x_n^2-x_nx_0&\dots&x_n^n-x_n^{n-1}x_0
-    \end{pmatrix}\quad\text{LU sulla trasposta}\\\\
-    &\text{In questo modo abbiamo eliminato la parte sopradiagonale solo della prima riga}
+     & A^{(1)}=\begin{pmatrix}
+                   1 & x_0 & x_0^2 & \dots & x_0^n \\
+                   1 & x_1 & x_1^2 & \dots & x_1^n \\
+                   \vdots                          \\
+                   1 & x_n & x_n^2 & \dots & x_n^n \\
+               \end{pmatrix}\quad\text{sottraggo ad ogni colonna la precedente moltiplicata per $x_0$}                                 \\\\
+     & \text{Quindi ad ogni colonna svolgo la moltiplicazione tranne per la prima, dato che non ha la precedente, la lascio invariata} \\\\
+     & \widetilde{A}^{(1)}=\begin{pmatrix}
+                               1      & x_0-x_0 & x_0^2-x_0^2  & \dots & x_0^n-x_0^n        \\
+                               \vdots & x_1-x_0 & x_1^2-x_1x_0 & \dots & x_1^n-x_1^{n-1}x_0 \\
+                               \vdots & \vdots  & \vdots       &       & \vdots             \\
+                               1      & x_n-x_0 & x_n^2-x_nx_0 & \dots & x_n^n-x_n^{n-1}x_0
+                           \end{pmatrix}\quad\text{LU sulla trasposta}                                                \\\\
+     & \text{In questo modo abbiamo eliminato la parte sopradiagonale solo della prima riga}
 \end{align*}
-\colorbox{yellow}{Nota}: 
+\colorbox{yellow}{Nota}:
 \[\widetilde{A}^{(1)}=AU\quad U=\begin{pmatrix}
-    1&-x_0&0&0\\
-    0&\ddots&\ddots&0\\
-    0&0&\ddots&-x_0\\
-    0&0&0&1
-\end{pmatrix}\]
+        1 & -x_0   & 0      & 0    \\
+        0 & \ddots & \ddots & 0    \\
+        0 & 0      & \ddots & -x_0 \\
+        0 & 0      & 0      & 1
+    \end{pmatrix}\]
 
 Il cui determinante è uguale:
 \begin{align*}
-&\det\left(\widetilde{A}^{(1)}\right)=\det\left(A\cdot U\right)=\det A\cdot \det U\\
-&=\det A\cdot \underbrace{\Pi_{i=0}^nU_{ii}}_1=\det A
+     & \det\left(\widetilde{A}^{(1)}\right)=\det\left(A\cdot U\right)=\det A\cdot \det U \\
+     & =\det A\cdot \underbrace{\Pi_{i=0}^nU_{ii}}_1=\det A
 \end{align*}
 
 Ora riscriviamo $\widetilde{A}^{(1)}$, mettendo gli zeri:
 \begin{align*}
-    &\widetilde{A}^{(1)}=\begin{pmatrix}
-        1&0&\dots&\dots&0\\
-        \vdots&\left(x_1-x_0\right)x_1^0&\left(x_1-x_0\right)x_1&\dots&\left(x_1-x_0\right)x_1^{n-1}\\
-        \vdots&\left(x_2-x_0\right)x_2^0&\left(x_2-x_0\right)x_2&\dots&\left(x_2-x_0\right)x_2^{n-1}\\
-        \vdots&\vdots&\vdots&\vdots&\vdots\\
-        1&\left(x_n-x_0\right)x_n^0&\left(x_n-x_0\right)x_n&\dots&\left(x_n-x_0\right)x_n^{n-1}\\
-    \end{pmatrix}\\
-    &=\begin{pmatrix}
-        1&0&\dots&0\\
-        0&x_1-x_0&\ddots&\vdots\\
-        \vdots&\ddots&\ddots&0\\
-        0&\dots&0&x_n-x_0
-    \end{pmatrix}\cdot\begin{pmatrix}
-        1&0&\dots&\dots&0\\
-        \vdots&x_1^0&x_1^1&\dots&x_1^{n-1}\\
-        \vdots\\
-        1&x_n^0&x_n^1&\dots&x_n^{n-1}
-    \end{pmatrix}
+     & \widetilde{A}^{(1)}=\begin{pmatrix}
+                               1      & 0                         & \dots                   & \dots  & 0                             \\
+                               \vdots & \left(x_1-x_0\right)x_1^0 & \left(x_1-x_0\right)x_1 & \dots  & \left(x_1-x_0\right)x_1^{n-1} \\
+                               \vdots & \left(x_2-x_0\right)x_2^0 & \left(x_2-x_0\right)x_2 & \dots  & \left(x_2-x_0\right)x_2^{n-1} \\
+                               \vdots & \vdots                    & \vdots                  & \vdots & \vdots                        \\
+                               1      & \left(x_n-x_0\right)x_n^0 & \left(x_n-x_0\right)x_n & \dots  & \left(x_n-x_0\right)x_n^{n-1} \\
+                           \end{pmatrix} \\
+     & =\begin{pmatrix}
+            1      & 0       & \dots  & 0       \\
+            0      & x_1-x_0 & \ddots & \vdots  \\
+            \vdots & \ddots  & \ddots & 0       \\
+            0      & \dots   & 0      & x_n-x_0
+        \end{pmatrix}\cdot\begin{pmatrix}
+                              1      & 0     & \dots & \dots & 0         \\
+                              \vdots & x_1^0 & x_1^1 & \dots & x_1^{n-1} \\
+                              \vdots                                     \\
+                              1      & x_n^0 & x_n^1 & \dots & x_n^{n-1}
+                          \end{pmatrix}
 \end{align*}
 Nella seconda matrice della moltiplicazione se togliamo la prima riga e colonna, otteniamo $A^{(2)}$. Quindi:
 \[\det\left(\widetilde A^{(1)}\right)=\Pi_{j=1}^n\left(x_j-x_0\right)\cdot 1\cdot\det A^{(2)}\]
@@ -2604,11 +2604,11 @@ Nella seconda matrice della moltiplicazione se togliamo la prima riga e colonna,
 
 Adesso applico l'induzione finita:
 \begin{align*}
-    &\det\left(A^{(1)}\right)=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\det A^{(2)}\\
-    &\det\left(A^{(2)}\right)=\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}\quad\text{Adesso parto da $j=2$, perchè devo considerare $x_1$}\\
-    &\det A=\det A^{(1)}=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot \Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}\\
-    \text{(Iterando) }&=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\ \dots\ \cdot\Pi_{j_n=n}^n\left(x_{j}-x_{n-1}\right)\\
-    &=\boxed{\Pi_{i=0}^{n-1}\Pi_{j=i+1}^n\left(x_j-x_i\right)}=\Pi_{j>i}^n\left(x_j-x_i\right)
+                       & \det\left(A^{(1)}\right)=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\det A^{(2)}                                                                 \\
+                       & \det\left(A^{(2)}\right)=\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}\quad\text{Adesso parto da $j=2$, perchè devo considerare $x_1$} \\
+                       & \det A=\det A^{(1)}=\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot \Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\det A^{(3)}                           \\
+    \text{(Iterando) } & =\Pi_{j_1=1}^n\left(x_{j_1}-x_0\right)\cdot\Pi_{j_2=2}^n\left(x_{j_2}-x_1\right)\cdot\ \dots\ \cdot\Pi_{j_n=n}^n\left(x_{j}-x_{n-1}\right)      \\
+                       & =\boxed{\Pi_{i=0}^{n-1}\Pi_{j=i+1}^n\left(x_j-x_i\right)}=\Pi_{j>i}^n\left(x_j-x_i\right)
 \end{align*}
 
 Osservazioni:
@@ -2618,438 +2618,455 @@ Osservazioni:
 \end{itemize}
 Quindi, se i nodi sono a due a due distinti, il determinante non è nullo.
 
-\colorbox{yellow}{Corollario}: Se $x_i\ne x_j\ \forall i\ne j$, 
+\colorbox{yellow}{Corollario}: Se $x_i\ne x_j\ \forall i\ne j$,
 l'interpolazione polinomiale di grado $d$ più $n$ su $n+1$ punti esiste ed è unica $\forall\ y_0\dots y_n$.
 
 Suppongo di avere una base di $\mathcal P^n\ l_0,l_1,\dots,l_n$ per cui vale:
 \begin{itemize}
     \item Caso base cardinale o di Lagrange
-    \begin{align*}
-        &l_j(x_i)=\delta_{i,j}:=\begin{cases}
-        &1\quad\text{se }i=j\\
-        &0
-    \end{cases}\quad\circledast\\
-        &\phi(x)=\sum_{j=0}^{n}l_j(x)c_j\\
-        &\phi(x_i)=\sum_{j=0}^{n}l_j(x_i)c_j\underset{\text{cond. interp.}}{=}y_i\\
-        &\underset{0}{l_0(x_i)c_0}+\underset{0}{l_1(x_i)c_1}+\dots+\underbrace{l_i(x_i)}_1c_i+\underset{0}{l_{i+1}(x_i)c_{i+1}}+\dots+\underset{0}{l_n(x_i)c_n}\\
-        &c_i=y_i
-    \end{align*}
-    Quindi nella base di Lagrange $\circledast$, $\phi$ si scrive come 
-    \[\phi(x)\sum_{j=0}^{n}l_j(x)g_j\]
-    I coefficienti rappresentano i dati.\\
+          \begin{align*}
+               & l_j(x_i)=\delta_{i,j}:=\begin{cases}
+                                             & 1\quad\text{se }i=j \\
+                                             & 0
+                                        \end{cases}\quad\circledast                                                                                                     \\
+               & \phi(x)=\sum_{j=0}^{n}l_j(x)c_j                                                                                                                        \\
+               & \phi(x_i)=\sum_{j=0}^{n}l_j(x_i)c_j\underset{\text{cond. interp.}}{=}y_i                                                                               \\
+               & \underset{0}{l_0(x_i)c_0}+\underset{0}{l_1(x_i)c_1}+\dots+\underbrace{l_i(x_i)}_1c_i+\underset{0}{l_{i+1}(x_i)c_{i+1}}+\dots+\underset{0}{l_n(x_i)c_n} \\
+               & c_i=y_i
+          \end{align*}
+          Quindi nella base di Lagrange $\circledast$, $\phi$ si scrive come
+          \[\phi(x)\sum_{j=0}^{n}l_j(x)g_j\]
+          I coefficienti rappresentano i dati.\\
     \item Caso polinomiale: Se $l_j(x)\in V$ allora $l_j(x)=\underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x)$.
-        Questa base deve soddisfare:
-        \[\triangle\quad l_j(x_i)=\delta_{ij}=\sum_{h=0}^{n}a_{hj}\phi_h(x_i)\quad\forall i=0,\dots,n\]
-        Questo sistema si può scrivere come:
-        \begin{align*}
-            &\begin{pmatrix}
-                l_j(x_0)\\
-                \vdots\\
-                l_j(x_n)
-            \end{pmatrix}=\begin{pmatrix}
-                0\\
-                \vdots\\
-                1\\
-                \vdots\\
-                0
-            \end{pmatrix}=e_j\qquad \underset{\text{Matrice di Vandermonde generalizzata}}{V=\left[\phi_h(x_i)\right]_{i,h=0\dots n}}\\
-            &\begin{pmatrix}
-                \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_0)\\
-                \vdots\\
-                \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_n)
-            \end{pmatrix}=V\cdot\begin{pmatrix}
-                a_{0j}\\
-                \vdots\\
-                a_{nj}
-            \end{pmatrix}
-        \end{align*}
-        $\triangle$ si riscrive in forma matriciale come: $V\cdot\begin{pmatrix}
-            a_{0j}\\
-            \vdots\\
-            a_{nj}
-        \end{pmatrix}=e_j$\\
-        dove gli $a_{n,j}$ sono i coefficienti della base $j$-esima di Lagrange.
+          Questa base deve soddisfare:
+          \[\triangle\quad l_j(x_i)=\delta_{ij}=\sum_{h=0}^{n}a_{hj}\phi_h(x_i)\quad\forall i=0,\dots,n\]
+          Questo sistema si può scrivere come:
+          \begin{align*}
+               & \begin{pmatrix}
+                     l_j(x_0) \\
+                     \vdots   \\
+                     l_j(x_n)
+                 \end{pmatrix}=\begin{pmatrix}
+                                   0      \\
+                                   \vdots \\
+                                   1      \\
+                                   \vdots \\
+                                   0
+                               \end{pmatrix}=e_j\qquad \underset{\text{Matrice di Vandermonde generalizzata}}{V=\left[\phi_h(x_i)\right]_{i,h=0\dots n}} \\
+               & \begin{pmatrix}
+                     \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_0) \\
+                     \vdots                                             \\
+                     \underset{h=0}{\overset{n}{\sum}}a_{hj}\phi_h(x_n)
+                 \end{pmatrix}=V\cdot\begin{pmatrix}
+                                         a_{0j} \\
+                                         \vdots \\
+                                         a_{nj}
+                                     \end{pmatrix}
+          \end{align*}
+          $\triangle$ si riscrive in forma matriciale come: $V\cdot\begin{pmatrix}
+                  a_{0j} \\
+                  \vdots \\
+                  a_{nj}
+              \end{pmatrix}=e_j$\\
+          dove gli $a_{n,j}$ sono i coefficienti della base $j$-esima di Lagrange.
 
-        Se $V$ è invertibile (nel caso polinomiale $\Leftrightarrow$ i punti sono distinti), allora
-        \[\begin{pmatrix}
-            a_{0j}\\
-            \vdots\\
-            a_{nj}
-        \end{pmatrix}=V^{-1}e_j\]
-        Sono i coefficienti di $l_j(x)$ sulla base $\phi_0\dots\phi_n$.
-        \begin{align*}
-            &V\cdot\begin{pmatrix}
-                a_{00}&a_{01}&\dots&a_{0n}\\
-                \vdots&\vdots&&\vdots\\
-                a_{n0}&a_{n1}&\dots&a_{nn}
-            \end{pmatrix}=\begin{pmatrix}
-                e_0&e_1&\dots&e_n   
-            \end{pmatrix}\\
-            &\text{La matrice a destra è quella identità $\mathbb 1_{n+1}$, rappresenta dai vettori della base canonica}\\
-            &\Rightarrow\begin{pmatrix}
-                a_{0j}\\
-                \vdots\\
-                a_{nj}
-            \end{pmatrix}\text{ è la $j$-esima colonna dell' inversa della matrice di Vandermonde gen.}
-        \end{align*}
-\end{itemize}         
-        \colorbox{yellow}{Corollario}: nel caso polinomiale, se ho $n+1$ punti distinti esiste ed è unica la base cardinale
-        detta dei \textbf{polinomi di Lagrange}.
+          Se $V$ è invertibile (nel caso polinomiale $\Leftrightarrow$ i punti sono distinti), allora
+          \[\begin{pmatrix}
+                  a_{0j} \\
+                  \vdots \\
+                  a_{nj}
+              \end{pmatrix}=V^{-1}e_j\]
+          Sono i coefficienti di $l_j(x)$ sulla base $\phi_0\dots\phi_n$.
+          \begin{align*}
+               & V\cdot\begin{pmatrix}
+                           a_{00} & a_{01} & \dots & a_{0n} \\
+                           \vdots & \vdots &       & \vdots \\
+                           a_{n0} & a_{n1} & \dots & a_{nn}
+                       \end{pmatrix}=\begin{pmatrix}
+                                         e_0 & e_1 & \dots & e_n
+                                     \end{pmatrix}                                                                 \\
+               & \text{La matrice a destra è quella identità $\mathbb 1_{n+1}$, rappresenta dai vettori della base canonica} \\
+               & \Rightarrow\begin{pmatrix}
+                                a_{0j} \\
+                                \vdots \\
+                                a_{nj}
+                            \end{pmatrix}\text{ è la $j$-esima colonna dell' inversa della matrice di Vandermonde gen.}
+          \end{align*}
+\end{itemize}
+\colorbox{yellow}{Corollario}: nel caso polinomiale, se ho $n+1$ punti distinti esiste ed è unica la base cardinale
+detta dei \textbf{polinomi di Lagrange}.
 
-        Se $l_j(x)$ è un polinomio di Lagrange, allora ha $n$ zeri che sono $x_i$ tale che $i\ne j$. Inoltre ha grado
-        $\le n$ perchè lo abbiamo costruito in $\mathcal P^n$, ma ha grado $\ge n$ perchè ha $n$ zeri.
+Se $l_j(x)$ è un polinomio di Lagrange, allora ha $n$ zeri che sono $x_i$ tale che $i\ne j$. Inoltre ha grado
+$\le n$ perchè lo abbiamo costruito in $\mathcal P^n$, ma ha grado $\ge n$ perchè ha $n$ zeri.
 
-        $l_j(x)$ è divisibile per $\Pi_{i\ne j}\left(x-x_i\right)$ (Teorema di \textbf{Ruffini}) questo polinomio ha gradon $n$.\\
-        Quindi un polinomio di grado $n$ diviso per un altro con lo stesso grado si ottiene una \underline{costante}.
-        \[l_j(x)=C\cdot\Pi_{i\ne j}\left(x-x_i\right)\]
+$l_j(x)$ è divisibile per $\Pi_{i\ne j}\left(x-x_i\right)$ (Teorema di \textbf{Ruffini}) questo polinomio ha gradon $n$.\\
+Quindi un polinomio di grado $n$ diviso per un altro con lo stesso grado si ottiene una \underline{costante}.
+\[l_j(x)=C\cdot\Pi_{i\ne j}\left(x-x_i\right)\]
 
-        Si ha però la condizione che $l_j(x_j)=1$ e si ottiene:
-        \[l_j(x_j)=1=C\cdot\Pi_{i\ne j}\left(x_j-x_i\right)\Rightarrow C=\frac{1}{\Pi_{i\ne j}\left(x_j-x_i\right)}\]
+Si ha però la condizione che $l_j(x_j)=1$ e si ottiene:
+\[l_j(x_j)=1=C\cdot\Pi_{i\ne j}\left(x_j-x_i\right)\Rightarrow C=\frac{1}{\Pi_{i\ne j}\left(x_j-x_i\right)}\]
 
-        Unendo queste due equivalenze si ha che so scrivere $l_j(x)$, come:
-        \[\Pi_{i\ne j}\left(\frac{x-x_i}{x_j-x_i}\right)\]
-        Ho quindi la formula per i polinomi di Lagrange, che sono fondamentali per lo studio del problema di interpolazione.
-        \vspace{10pt}
-        \begin{defi}{Operatore di Interpolazione}{}
-            Siano $x_0,\dots,x_n$ nodi distinti nell'intervallo $[a,b]$. L'\textbf{operatore di interpolazione} $I_n$
-            è definito come la funzione $I_n:\ \mathcal{C}^0\left([a,b]\right)\to\mathcal{P}^n\subset \mathcal{C}^0\left([a,b]\right)$.
-            Associa ad ogni funzione $f\in\mathcal{C}^0\left([a,b]\right)$ l'unico polinomio $I_n[f]\in\mathcal{P}^n$ tale che:
-            \[I_n[f](x_i)=f(x_i)\ \forall i\in\{0,\dots,n\}\]
-        \end{defi}
-        L'operatore di interpolazione ha le seguenti proprietà:
-        \begin{itemize}
-            \item \textbf{Linearità}: \[I_n[\alpha f+\beta g](x)=\alpha I_n[f](x)+\beta I_n[g](x)\]
-            \item \textbf{Immediata}: ossia se $p\in\mathcal{P}^n$, allora $I_n[p]$ è un polinomio di grado al più $n$
-            che sugli $x_i$ assume lo stesso valore di $p$. Ossia
-            \[p=I_n[p]\ \forall p\in\mathcal{P}^n\]
-        \end{itemize}
-        Si dice quindi che $I_n$ è operatore di proiezione lineare su $\mathcal{P}^n$.\vspace{10pt}
+Unendo queste due equivalenze si ha che:
+\[l_j(x)=\Pi_{i\ne j}\left(\frac{x-x_i}{x_j-x_i}\right)\]
+Ho quindi la formula per i polinomi di Lagrange, che sono fondamentali per lo studio del problema di interpolazione.
+\vspace{10pt}
+\begin{defi}{Operatore di Interpolazione}{}
+    Siano $x_0,\dots,x_n$ nodi distinti nell'intervallo $[a,b]$. L'\textbf{operatore di interpolazione} $I_n$
+    è definito come la funzione $I_n:\ \mathcal{C}^0\left([a,b]\right)\to\mathcal{P}^n\subset \mathcal{C}^0\left([a,b]\right)$.
+    Associa ad ogni funzione $f\in\mathcal{C}^0\left([a,b]\right)$ l'unico polinomio $I_n[f]\in\mathcal{P}^n$ tale che:
+    \[I_n[f](x_i)=f(x_i)\ \forall i\in\{0,\dots,n\}\]
+\end{defi}
+Dalle proprietà dei polinomi di Lagrange si può derivare che, per ogni $f\in\mathcal C^0\left([a,b]\right)$:
+\[I_n[f](x)=\sum_{j=0}^{n}f(x_j)l_j(x)\]
 
-        \begin{defi}{Costante di Lebesgue}{}
-        Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti,
-        allora vale la stima:
-        \[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u\le\Lambda_n\left\|f-\widetilde{f}\right\|_u\]
-        La stima è ottimale, dato che vale l'uguaglianza.
+L'operatore di interpolazione ha le seguenti proprietà:
+\begin{itemize}
+    \item \textbf{Linearità}: \[I_n[\alpha f+\beta g](x)=\alpha I_n[f](x)+\beta I_n[g](x)\]
+    \item \textbf{Immediata}: ossia se $p\in\mathcal{P}^n$, allora $I_n[p]$ è un polinomio di grado al più $n$
+          che sugli $x_i$ assume lo stesso valore di $p$. Ossia
+          \[p=I_n[p]\ \forall p\in\mathcal{P}^n\]
+\end{itemize}
+Si dice quindi che $I_n$ è operatore di proiezione lineare su $\mathcal{P}^n$.\vspace{10pt}
 
-        Inotre $\Lambda_m$ si chiama \textbf{costante di Lebesgue} ed è definita come:
-        \[\Lambda_n=\underset{x\in[a,b]}{\max}\sum_{j=0}^{n}\left|l_j(x)\right|\]
-        
-        \end{defi}
-        \colorbox{yellow}{Dimostrazione}: Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ con $\widetilde{f}$ una approssimazione
-        in norma uniforme (infinito) di $f$:
-        \begin{align*}
-            \left\|I_n[f]-I_n[\widetilde{f}]\right\|_u&=\max_{x\in[a,b]}\left|\sum_{j=0}^{n}\left(f(x)-\widetilde{f}(x)\right)\cdot l_j(x)\right|\\
-            &\le\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|f(x_i)-\widetilde{f}(x_i)\right|\\
-            &\le\underbrace{\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|}_{\Lambda_n}\cdot\max_{x\in[a,b]}\sum_{i=0}^{n}\left|f(x)-\widetilde{f}(x)\right|\\
-            \text{Il secondo elemento}&\text{ della moltiplicazione corrisponde a: }\left\|f-\widetilde{f}\right\|_u\\
-            &=\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u
-        \end{align*}
-        Infine, abbiamo quindi la stima:
-        \[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u\le\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u\quad\checkmark\]
+\begin{defi}{Costante di Lebesgue}{}
+    Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti,
+    allora vale la stima:
+    \[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u\le\Lambda_n\left\|f-\widetilde{f}\right\|_u\]
+    La stima è ottimale, dato che vale l'uguaglianza.
 
-        Nella stima appena dimostrata, vale l'uguaglianza nei seguenti casi:
-        \begin{itemize}
-            \item Se in un punto $x^*,\ \left|I_n[g](x^*)\right|=\left\|I_n[g]\right\|_u$ e il segno di $l_j(x^*)\cdot\left(f(x_j)-\widetilde{f}(x_j)\right)$ è costante.
-            \item Se $x^*$ massimizza, $\sum_{j=0}^{n}\left|l_j(x)\right|$.
-            \item Se $\left|f(x_j)-\widetilde{f}(x_j)\right|$ è costante rispetto $j$.
-            \item Se $\left\|f-\widetilde{f}\right\|_u=\max_{j\in\{0,\dots,n\}\left|f(x_j)-\widetilde{f}(x_j)\right|}$.
-        \end{itemize}
+    Inotre $\Lambda_m$ si chiama \textbf{costante di Lebesgue} ed è definita come:
+    \[\Lambda_n=\underset{x\in[a,b]}{\max}\sum_{j=0}^{n}\left|l_j(x)\right|\]
 
-        \colorbox{yellow}{Nota}: La constante di Lebesgue, misura il condizionamento assoluto del problema di interpolazione e dipende solo
-        dall'intervallo $[a,b]$ e dall'insieme dei punti $x_0,\dots,x_n$.
+\end{defi}
+\colorbox{yellow}{Dimostrazione}: Siano $f,\widetilde{f}\in\mathcal{C}^0\left([a,b]\right)$ con $\widetilde{f}$ una approssimazione
+in norma uniforme (infinito) di $f$:
+\begin{align*}
+    \left\|I_n[f]-I_n[\widetilde{f}]\right\|_u & =\max_{x\in[a,b]}\left|\sum_{j=0}^{n}\left(f(x)-\widetilde{f}(x)\right)\cdot l_j(x)\right|                                                         \\
+                                               & \le\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|\cdot\left|f(x_i)-\widetilde{f}(x_i)\right|                                                    \\
+                                               & \le\underbrace{\max_{x\in[a,b]}\sum_{i=0}^{n}\left|l_i(x)\right|}_{\Lambda_n}\cdot\max_{x\in[a,b]}\sum_{i=0}^{n}\left|f(x)-\widetilde{f}(x)\right| \\
+    \text{Il secondo elemento}                 & \text{ della moltiplicazione corrisponde a: }\left\|f-\widetilde{f}\right\|_u                                                                      \\
+                                               & =\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u
+\end{align*}
+Infine, abbiamo quindi la stima:
+\[\left\|I_n[f]-I_n[\widetilde{f}]\right\|_u\le\Lambda^n\cdot\left\|f-\widetilde{f}\right\|_u\quad\checkmark\]
 
-        \colorbox{yellow}{Osservazione}: La norma indotta si può chiamare anche \textbf{operatoriale}. La norma operatoriale di $I_n$
-        è definita come:\[\left\|I_n\right\|:=\sup_{f\in\mathcal C^0\left([a,b]\right)\setminus\{0\}}\frac{\left\|I_n[f]\right\|_u}{\left\|f\right\|_u}\]
-        In questo modo si può dire che $\left\|I_n\right\|=\Lambda_n$ è il condizionamento assoluto globale dell'interpolazione.
+Nella stima appena dimostrata, vale l'uguaglianza nei seguenti casi:
+\begin{itemize}
+    \item Se in un punto $x^*,\ \left|I_n[g](x^*)\right|=\left\|I_n[g]\right\|_u$ e il segno di $l_j(x^*)\cdot\left(f(x_j)-\widetilde{f}(x_j)\right)$ è costante.
+    \item Se $x^*$ massimizza, $\sum_{j=0}^{n}\left|l_j(x)\right|$.
+    \item Se $\left|f(x_j)-\widetilde{f}(x_j)\right|$ è costante rispetto $j$.
+    \item Se $\left\|f-\widetilde{f}\right\|_u=\max_{j\in\{0,\dots,n\}\left|f(x_j)-\widetilde{f}(x_j)\right|}$.
+\end{itemize}
 
-        \begin{theo}{Aprossimazione di Weistrass}{}
-            Sia $f\in\mathcal{C}^0\left([a,b]\right)$, allora per ogni $\epsilon>0$ esiste un polinomio $p$ tale che:
-            \[\left\|f-p\right\|_u\le\epsilon\]
-        \end{theo}
-        \colorbox{yellow}{Osservazioni}: Notiamo che questo teorema implica che abbiamo l'errore di miglior approssimazione polinomiale che tende a $0$:
-        \[\lim_{n}\min_{p\in\mathcal P^n}\left\|f-p\right\|_u=0\]
-        Non ci dice nulla però, sulla velocità di convergenza a $0$.
+\colorbox{yellow}{Nota}: La constante di Lebesgue, misura il condizionamento assoluto del problema di interpolazione e dipende solo
+dall'intervallo $[a,b]$ e dall'insieme dei punti $x_0,\dots,x_n$.
 
-        \begin{defi}{Stima di Lebesgue sull'errore di interpolazione}{}
-            Sia $f\in\mathcal C^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti in $[a,b]$. Allora vale:
-            \[\left\|f-I_n[f]\right\|_u\le\left(1+\Lambda\right)\min_{p\in\mathcal P^n}\left\|f-p\right\|_u\]
-        \end{defi}
-        \colorbox{yellow}{Dimostrazione}: Sia $p\in\mathcal P^n$, allora scriviamo che $I_n$ è una proiezione su $\mathcal{P}^n$:
-        \begin{align*}
-            \left\|f-I_n[f]\right\|_u&=\left\|f-p+p-I_n[f]\right\|_u=\left\|f-p+I_n[p]-I_n[f]\right\|_u=\left\|f-p-I_n[f-p]\right\|_u\\
-            &le\left\|f-p\right\|_u+\left\|I_n[f-p]\right\|_u\le\left\|f-p\right\|_u+\Lambda_n\left\|f-p\right\|_u\\
-            &=\left(1+\Lambda\right)\left\|f-p\right\|_u
-        \end{align*}
+\colorbox{yellow}{Osservazione}: La norma indotta si può chiamare anche \textbf{operatoriale}. La norma operatoriale di $I_n$
+è definita come:\[\left\|I_n\right\|:=\sup_{f\in\mathcal C^0\left([a,b]\right)\setminus\{0\}}\frac{\left\|I_n[f]\right\|_u}{\left\|f\right\|_u}\]
+In questo modo si può dire che $\left\|I_n\right\|=\Lambda_n$ è il condizionamento assoluto globale dell'interpolazione.
 
-        La stima di Lebesgue dell'errore di interpolazione divide l'errore in due fattori:
-        \begin{itemize}
-            \item Il fattore $\min_{p\in\mathcal P^n}\left\|f-p\right\|_u$ dipende solo da $f$ 
-            \item Il fattore $1+\Lambda_n$ dipende invece, solo dalla strategia di interpolazione che decidiamo di utilizzare. La
-            costante di Lebesgue è sempre divergente:\[\Lambda_n\to+\infty\quad\text{se}\quad n\to+\infty\]
-            Può però, assumere comportamenti diversi a seconda della scelta dei nodi.
-        \end{itemize}
-        Per il secondo punto la scelta più ovvia è \textbf{equispaziata} di $n+1$ nodi in $[a,b]$, ossia:
-        \[x_k=a+k\frac{b-a}{n}\quad k=0,\dots,n\]
-        Però questa scelta è pessima, perchè si ha questo comportamento asintotico:
-        \[\Lambda_n^{(\mathrm{equi})}\approx\frac{2^{n+1}}{en\log n}\]
-        con valori sufficientemente grandi di $n$, si ha una crescita esponenziale.
+\begin{theo}{Aprossimazione di Weistrass}{}
+    Sia $f\in\mathcal{C}^0\left([a,b]\right)$, allora per ogni $\epsilon>0$ esiste un polinomio $p$ tale che:
+    \[\left\|f-p\right\|_u\le\epsilon\]
+\end{theo}
+\colorbox{yellow}{Osservazioni}: Notiamo che questo teorema implica che abbiamo l'errore di miglior approssimazione polinomiale che tende a $0$:
+\[\lim_{n}\min_{p\in\mathcal P^n}\left\|f-p\right\|_u=0\]
+Non ci dice nulla però, sulla velocità di convergenza a $0$.
 
-        \subsubsection{Polinomi di Chebyshev}
-        L'obbiettivo è trovare una distribuzione migliore dei nodi rispetto a quella equispaziata, ottenendo così una crescita
-        più lenta della costante di Lebesgue.\\
-        Sono definiti come:
-        \[\boxed{T_n(x):=\cos\left(n\arccos(x)\right)}\quad x\in[-1,1]\]
-        Notiamo che $T_0(x)=1$ e $T_1(x)=x$. Il polinomio di Chebyshev si tratta di un polinomio perchè:
-        \[T_{n+1}(x)=2xT_n(x)-T_{n-1}(x)\]
+\begin{defi}{Stima di Lebesgue sull'errore di interpolazione}{}
+    Sia $f\in\mathcal C^0\left([a,b]\right)$ e $x_0,\dots,x_n$ nodi di interpolazione distinti in $[a,b]$. Allora vale:
+    \[\left\|f-I_n[f]\right\|_u\le\left(1+\Lambda\right)\min_{p\in\mathcal P^n}\left\|f-p\right\|_u\]
+\end{defi}
+\colorbox{yellow}{Dimostrazione}: Sia $p\in\mathcal P^n$, allora scriviamo che $I_n$ è una proiezione su $\mathcal{P}^n$:
+\begin{align*}
+    \left\|f-I_n[f]\right\|_u & =\left\|f-p+p-I_n[f]\right\|_u=\left\|f-p+I_n[p]-I_n[f]\right\|_u=\left\|f-p-I_n[f-p]\right\|_u       \\
+                              & le\left\|f-p\right\|_u+\left\|I_n[f-p]\right\|_u\le\left\|f-p\right\|_u+\Lambda_n\left\|f-p\right\|_u \\
+                              & =\left(1+\Lambda\right)\left\|f-p\right\|_u
+\end{align*}
 
-        \begin{defi}{Nodi di Chebyshev}{}
-            Sia $X_n=\{x_{0,n},\dots,x_{n,n}\}$ l'insieme degli zeri dell'$n$-esimo polinomio di Chebyshev, ossia i 
-            \textbf{nodi di Chebyshev}:
-            \[x_{k,n}=\cos\left(\frac{\pi\left(2k+1\right)}{2\left(n+1\right)}\right)\]
-            
-            Si ha quindi:
-            \[\Lambda_n^{(\mathrm{cheb})}=1+\log n+o\left(\log n\right)\]
-        \end{defi}
-        \vspace{10pt}
-        Nel calcolo del polinomio interpolante si verifica un problema di malcondizionamento. Se la matrice
-        $\operatorname{Vand}_\Phi(x_0,\dots,x_n)$ ha un condizionamento contenuto ($k<10^3$), si può procedere direttamente
-        a risolvere il sistema: $\operatorname{Vand}_\Phi(x_0,\dots,x_n)c=y$, usando ad esempio LU con pivoting parziale.
-        È importante che la base $\Phi$ sia adatta, tale che $p(x)=\sum_{j=0}^{n}\phi_j(x)c_j$.\\
-        Altrimenti, si affronta il problema di malcondizionamento di Vandermonde ($\operatorname{Cond}\left(\operatorname{Vand}(x_0,\dots,x_n)\right)>>1$) tramite varie strategie.
-        \subsubsection{Cambio base con QR}
-        Sia $QR=\operatorname{Vand}_\Phi(x_0,\dots,x_n)$, la fattorizzazione qr della matrice di interpolazione calcolata in aritmetica esatta.
-        Allora abbiamo che $Q=\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}$ è ortogonale. Questa moltiplicazione si può interpretare come un cambio di base:
-        \[Q_{i,j}=\left(\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}\right)_{i,j}=\sum_{h=0}^{n}\phi_h(x_i)(R^{-1})_{h,j}=:\psi_j(x_i)=:\left(\operatorname{Vand}_\Psi(x_0,\dots,x_n)\right)_{i,j}\]
+La stima di Lebesgue dell'errore di interpolazione divide l'errore in due fattori:
+\begin{itemize}
+    \item Il fattore $\min_{p\in\mathcal P^n}\left\|f-p\right\|_u$ dipende solo da $f$
+    \item Il fattore $1+\Lambda_n$ dipende invece, solo dalla strategia di interpolazione che decidiamo di utilizzare. La
+          costante di Lebesgue è sempre divergente:\[\Lambda_n\to+\infty\quad\text{se}\quad n\to+\infty\]
+          Può però, assumere comportamenti diversi a seconda della scelta dei nodi.
+\end{itemize}
+Per il secondo punto la scelta più ovvia è \textbf{equispaziata} di $n+1$ nodi in $[a,b]$, ossia:
+\[x_k=a+k\frac{b-a}{n}\quad k=0,\dots,n\]
+Però questa scelta è pessima, perchè si ha questo comportamento asintotico:
+\[\Lambda_n^{(\mathrm{equi})}\approx\frac{2^{n+1}}{en\log n}\]
+con valori sufficientemente grandi di $n$, si ha una crescita esponenziale.
 
-        \colorbox{yellow}{Nota}: nel caso di una matrice di Vandermonde molto malcondizionata, la fattorizzazione QR da in output, un'approssimazione di $Q$
-        non ortigonale, ma ben condizionata. Ossia:
-        \[QR\approx\operatorname{Vand}_\Phi(x_0,\dots,x_n)\quad QQ^T\approx\mathbb 1_n\]
+\subsubsection{Polinomi di Chebyshev}
+L'obbiettivo è trovare una distribuzione migliore dei nodi rispetto a quella equispaziata, ottenendo così una crescita
+più lenta della costante di Lebesgue.\\
+Sono definiti come:
+\[\boxed{T_n(x):=\cos\left(n\arccos(x)\right)}\quad x\in[-1,1]\]
+Notiamo che $T_0(x)=1$ e $T_1(x)=x$. Il polinomio di Chebyshev si tratta di un polinomio perchè:
+\[T_{n+1}(x)=2xT_n(x)-T_{n-1}(x)\]
 
-        Si può comunque usare $R^{-1}$ per il cambio di base e risolvere il sistema nella base $\Psi$
-        \[\operatorname{Vand}_\Psi(x_0,\dots,x_n):=\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}\]
+\begin{defi}{Nodi di Chebyshev}{}
+    Sia $X_n=\{x_{0,n},\dots,x_{n,n}\}$ l'insieme degli zeri dell'$n$-esimo polinomio di Chebyshev, ossia i
+    \textbf{nodi di Chebyshev}:
+    \[x_{k,n}=\cos\left(\frac{\pi\left(2k+1\right)}{2\left(n+1\right)}\right)\]
 
-        Per l'implementazione pratica non serve il calcolo di $R^{-1}$, possiamo infatti ricavare la soluzione del sistema:
-        \[R^TZ=\operatorname{Vand}_\Phi(x_0,\dots,x_n)^T\]
-        nella variabile $Z$, calcolando ogni colonna della matrice $Z$ (ossia ogni riga di $\operatorname{Vand}_\Psi(x_0,\dots,x_n)$), tramite sostituzione in avanti
-        usando come termine noto $\operatorname{Vand}_\Phi(x_0,\dots,x_n)^T$.\\
-        Allo stesso modo si può calcolare la matrice di valutazione: $\operatorname{Vand}_\Psi(x_0^{(\mathrm{eval})},\dots,x_n^{(\mathrm{eval})})$.
+    Si ha quindi:
+    \[\Lambda_n^{(\mathrm{cheb})}=1+\log n+o\left(\log n\right)\]
+\end{defi}
+\vspace{10pt}
+Nel calcolo del polinomio interpolante si verifica un problema di malcondizionamento. Se la matrice
+$\operatorname{Vand}_\Phi(x_0,\dots,x_n)$ ha un condizionamento contenuto ($k<10^3$), si può procedere direttamente
+a risolvere il sistema: $\operatorname{Vand}_\Phi(x_0,\dots,x_n)c=y$, usando ad esempio LU con pivoting parziale.
+È importante che la base $\Phi$ sia adatta, tale che $p(x)=\sum_{j=0}^{n}\phi_j(x)c_j$.\\
+Altrimenti, si affronta il problema di malcondizionamento di Vandermonde ($\operatorname{Cond}\left(\operatorname{Vand}(x_0,\dots,x_n)\right)>>1$) tramite varie strategie.
+\subsubsection{Cambio base con QR}
+Sia $QR=\operatorname{Vand}_\Phi(x_0,\dots,x_n)$, la fattorizzazione qr della matrice di interpolazione calcolata in aritmetica esatta.
+Allora abbiamo che $Q=\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}$ è ortogonale. Questa moltiplicazione si può interpretare come un cambio di base:
+\[Q_{i,j}=\left(\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}\right)_{i,j}=\sum_{h=0}^{n}\phi_h(x_i)(R^{-1})_{h,j}=:\psi_j(x_i)=:\left(\operatorname{Vand}_\Psi(x_0,\dots,x_n)\right)_{i,j}\]
 
-        \subsubsection{Cambio base con SVD}
-        Con SVD si ha un funzionamento simile:
-        \[U\Sigma V^T=\operatorname{Vand}_\Phi(x_0,\dots,x_n)\]
-        con la differenza che si usa $\Sigma V^T$ come cambio di base, invece che $R$.
+\colorbox{yellow}{Nota}: nel caso di una matrice di Vandermonde molto malcondizionata, la fattorizzazione QR da in output, un'approssimazione di $Q$
+non ortigonale, ma ben condizionata. Ossia:
+\[QR\approx\operatorname{Vand}_\Phi(x_0,\dots,x_n)\quad QQ^T\approx\mathbb 1_n\]
 
-        \begin{defi}{Formula di rappresentazione dell'errore di interpolazione}{}
-            Sia $f\in\mathcal C^{n+1}\left([a,b]\right)$, con $x_0,\dots,x_n\in[a,b]$ nodi di interpolazione distinti.
-            Per ogni $x\in(a,b)$ esiste $\xi_x\in[a,b]$, tale che:
-            \[E_nf(x):=f(x)-I_n[f](x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\]
-            Dove $w_n(x)=\Pi^n_{j=0}(x-x_j)$.
-        \end{defi}
+Si può comunque usare $R^{-1}$ per il cambio di base e risolvere il sistema nella base $\Psi$
+\[\operatorname{Vand}_\Psi(x_0,\dots,x_n):=\operatorname{Vand}_\Phi(x_0,\dots,x_n)R^{-1}\]
 
-        \colorbox{yellow}{Dimostrazione}:Nel caso in cui $x\in\{x_0,\dots,x_n\}$ non abbiamo nulla da dimostrare dato che, per definizione
-        $f(x)=I_n[f]$ otteniamo $E_nf(x_i)=0$.\\
-        Suppongo quindi che $x\notin\{x_0,\dots,x_n\}$:
-        \[G(z):=E_nf(z)-\frac{E_nf(x)}{w_n(x)}w_n(z)=f(z)-I_n[f](z)-w_n(z)\frac{E_nf(x)}{w_n(x)}\]
-        La funzione $G$ viene creata in modo che ci siano degli zeri in certi punti dove applicare il teorema di Rolle.\\
-        Posso notare che:
-        \begin{itemize}
-            \item $G\in\mathcal C^{n+1}([a,b])$, è data dalla somma algebrica di 
-            $f\in\mathcal{C}^{n+1},\ I_n[f]\in\mathcal P^n\subset\mathcal C^{(n+1)}\left([a,b]\right)$ e 
-            $w_n(z)\frac{E_nf(x)}{w_n(x)}\in\mathcal P^{n+1}\subset\mathcal C^{(n+1)}\left([a,b]\right)$.
-            \item $G(x)=0$, perchè l'espressione si semplifica quando $z=x$.
-            \item $G(x_i)=0$, per ogni $i=0,\dots,n$, infatti $E_n(x_i)=0$ per la condizione di interpolazione, mentre $w_n(x_i)=0$ per come è
-            definito il polinomio $w_n$.
-        \end{itemize}
-        Dato che $G\in\mathcal C^{(n+1)}\left([a,b]\right)$ ha $n+2$ zeri in $[a,b]$, per il teorema di Rolle, esistono $n+1$ zeri di $G'$.
-        Iterando il ragionameto $n+1$ volte posso provare che $G^{(n+1)}$ ha almeno uno zero in $[a,b]$. Quindi prendo,
-        $\xi_n\in[a,b]$ tale che $G^{(n+1)}(\xi_n)=0$.\\
-        Calcoliamo quindi $G^{(n+1)}$, prima però notiamo che:
-        \begin{itemize}
-            \item $\left(\frac{d}{dz}\right)^{n+1}E_nf(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\cdot f(\xi_x)-\left(\frac{d}{dz}\right)^{n+1}\cdot I_n[f](\xi_x)=f^{(n+1)}(\xi_x)$
-            \item $\left(\frac{d}{dz}\right)^{n+1}w_n(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\left(z^{n+1}+p_n(z)\right)|_{z=\xi_x}=(n+1)\left(\frac{d}{dz}\right)^nz^n|_{z=\xi_x}=(n+1)!$.
-            Questo perchè dato che $w_n(x)$ è il polinomio $(x-x_0)\cdot(x-x_1)\cdot\ \dots\ \cdot(x-x_n)$ allora il termine con grado massimo
-            sarà $x^{n+1}$ che se derivato $n+1$-volte porta ad avere $(n+1)!$.
-        \end{itemize}
+Per l'implementazione pratica non serve il calcolo di $R^{-1}$, possiamo infatti ricavare la soluzione del sistema:
+\[R^TZ=\operatorname{Vand}_\Phi(x_0,\dots,x_n)^T\]
+nella variabile $Z$, calcolando ogni colonna della matrice $Z$ (ossia ogni riga di $\operatorname{Vand}_\Psi(x_0,\dots,x_n)$), tramite sostituzione in avanti
+usando come termine noto $\operatorname{Vand}_\Phi(x_0,\dots,x_n)^T$.\\
+Allo stesso modo si può calcolare la matrice di valutazione: $\operatorname{Vand}_\Psi(x_0^{(\mathrm{eval})},\dots,x_n^{(\mathrm{eval})})$.
 
-        Quindi abbiamo:
-        \[0=G^{(n+1)}(\xi_x)=f^{(n+1)}(\xi_x)-\frac{E_nf(x)}{w_n(x)}(n+1)!\]
-        A questo punto isolando $E_nf(x)$ otteniamo la definizione 35:
-        \[E_nf(x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\quad\checkmark\]
+\subsubsection{Cambio base con SVD}
+Con SVD si ha un funzionamento simile:
+\[U\Sigma V^T=\operatorname{Vand}_\Phi(x_0,\dots,x_n)\]
+con la differenza che si usa $\Sigma V^T$ come cambio di base, invece che $R$.
 
-        \subsection{Minimi Quadrati}
-        Si tratta di una tecnica di ottimizzazione, usata in alternativa all'interpolazione; che permette di trovare una funzione
-        che si avvicina il più possibile ad un insieme di dati.
+\begin{defi}{Formula di rappresentazione dell'errore di interpolazione}{}
+    Sia $f\in\mathcal C^{n+1}\left([a,b]\right)$, con $x_0,\dots,x_n\in[a,b]$ nodi di interpolazione distinti.
+    Per ogni $x\in(a,b)$ esiste $\xi_x\in[a,b]$, tale che:
+    \[E_nf(x):=f(x)-I_n[f](x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\]
+    Dove $w_n(x)=\Pi^n_{j=0}(x-x_j)$.
+\end{defi}
 
-        Suppongo di avere dei dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$, e voler creare
-        un modello (funzione) $x\mapsto\phi(x)$ con $\phi\in V$, ossia uno spazio di dimensione finita di funzioni continue su $[a,b]$.\\
-        Nel caso $m>>1$ e non si ha controllo sul posizionamento degli $x_i$, l'utilizzo dell'interpolazione, è
-        una pessima idea per:
-        \begin{itemize}
-            \item fenomeno di Runge, ossia il polinomio interpolante può assumere valori inadeguati tra i dati.
-            \item possibile rumore sui dati, può amplificare l'errore.
-            \item mancanza di economia sul modello, ossia utilizzare una quantità più contenuta di parametri.
-        \end{itemize}
+\colorbox{yellow}{Dimostrazione}:Nel caso in cui $x\in\{x_0,\dots,x_n\}$ non abbiamo nulla da dimostrare dato che, per definizione
+$f(x)=I_n[f]$ otteniamo $E_nf(x_i)=0$.\\
+Suppongo quindi che $x\notin\{x_0,\dots,x_n\}$:
+\[G(z):=E_nf(z)-\frac{E_nf(x)}{w_n(x)}w_n(z)=f(z)-I_n[f](z)-w_n(z)\frac{E_nf(x)}{w_n(x)}\]
+La funzione $G$ viene creata in modo che ci siano degli zeri in certi punti dove applicare il teorema di Rolle.\\
+Posso notare che:
+\begin{itemize}
+    \item $G\in\mathcal C^{n+1}([a,b])$, è data dalla somma algebrica di
+          $f\in\mathcal{C}^{n+1},\ I_n[f]\in\mathcal P^n\subset\mathcal C^{(n+1)}\left([a,b]\right)$ e
+          $w_n(z)\frac{E_nf(x)}{w_n(x)}\in\mathcal P^{n+1}\subset\mathcal C^{(n+1)}\left([a,b]\right)$.
+    \item $G(x)=0$, perchè l'espressione si semplifica quando $z=x$.
+    \item $G(x_i)=0$, per ogni $i=0,\dots,n$, infatti $E_n(x_i)=0$ per la condizione di interpolazione, mentre $w_n(x_i)=0$ per come è
+          definito il polinomio $w_n$.
+\end{itemize}
+Dato che $G\in\mathcal C^{(n+1)}\left([a,b]\right)$ ha $n+2$ zeri in $[a,b]$, per il teorema di Rolle, esistono $n+1$ zeri di $G'$.
+Iterando il ragionameto $n+1$ volte posso provare che $G^{(n+1)}$ ha almeno uno zero in $[a,b]$. Quindi prendo,
+$\xi_n\in[a,b]$ tale che $G^{(n+1)}(\xi_n)=0$.\\
+Calcoliamo quindi $G^{(n+1)}$, prima però notiamo che:
+\begin{itemize}
+    \item $\left(\frac{d}{dz}\right)^{n+1}E_nf(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\cdot f(\xi_x)-\left(\frac{d}{dz}\right)^{n+1}\cdot I_n[f](\xi_x)=f^{(n+1)}(\xi_x)$
+    \item $\left(\frac{d}{dz}\right)^{n+1}w_n(\xi_n)=\left(\frac{d}{dz}\right)^{n+1}\left(z^{n+1}+p_n(z)\right)|_{z=\xi_x}=(n+1)\left(\frac{d}{dz}\right)^nz^n|_{z=\xi_x}=(n+1)!$.
+          Questo perchè dato che $w_n(x)$ è il polinomio $(x-x_0)\cdot(x-x_1)\cdot\ \dots\ \cdot(x-x_n)$ allora il termine con grado massimo
+          sarà $x^{n+1}$ che se derivato $n+1$-volte porta ad avere $(n+1)!$.
+\end{itemize}
 
-        \begin{defi}{Approssimazione ai minimi quadrati}{}
-            Considero i dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$ e $V$, sottospazio di dimensione $n$.
-            Voglio trovare $\phi^*\in V$ tale che:
-            \[\sum_{i=0}^{m}\left|\phi^*(x_i)-y_i\right|^2=\min_{\phi\in V}\sum_{i=0}^{m}\left|\phi(x_i)-y_i\right|^2\]
-        \end{defi}
+Quindi abbiamo:
+\[0=G^{(n+1)}(\xi_x)=f^{(n+1)}(\xi_x)-\frac{E_nf(x)}{w_n(x)}(n+1)!\]
+A questo punto isolando $E_nf(x)$ otteniamo la definizione 35:
+\[E_nf(x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\quad\checkmark\]
 
-        Dato che $\phi^*\in V$, allora per ogni base $\Phi=\{\phi_0,\dots,\phi_n\}$ di $V$, esiste un unico $c^*\in\mathbb R^{n+1}$
-        tale che $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$. Riscriviamo quindi:
-        \[\sum_{i=0}^{m}\left(\sum_{j=0}^{m}c^*_j\phi_i(x)-y_i\right)^2=\min_{c\in\mathbb R^{n+1}}\sum_{i=0}^{m}\left(\sum_{j=0}^{n}c^*_j\phi_i(x)-y_i\right)^2\]
-        Corrisponde a:
-        \[\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*-y\right\|^2_2=\min_{c\in\mathbb R^{n+1}}\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c-y\right\|_2^2\]
-        Dove $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ è la matrice di \underline{Vandermonde rettangolare}: 
-        \[\operatorname{Vand}_\Phi(x_1,\dots,x_m)_{i,j}=v_j(x_i)\quad\text{detta anche Matrice di Vandermonde generalizzata}\]
-        In questo modo invece che una funzione troviamo un vettore, abbiamo dimostrato che risolvere il problema vuol dire:
-        \begin{itemize}
-            \item trovare $c^*\in\mathbb R^{n+1}$ che risolve ai minimi quadrati il sistema $\operatorname{Vand}_\Phi(x_1,\dots,x_m)c=y$.
-            \item definire $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$.
-        \end{itemize}
-        
-        \colorbox{yellow}{Osservazioni}:
-        \begin{itemize}
-            \item Il problema è ben posto se $m\ge n$ e $V$ ha rango massimo, per teorema delle proiezioni ortogonali.
-            \item Se vale tale condizione, allora $c^*$ è caratterizzato dalle equazioni normali
-            \[\operatorname{Vand}_\Phi(x_1,\dots,x_m)^T\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*=\operatorname{Vand}_\Phi(x_1,\dots,x_m)^Ty\]
-            che si possono risolvere direttamente o con QR o SVD.
-            \item Nel caso $V=\mathcal P^n,\ m\ge n$ e i punti $x_i$ sono a due a due distinti, allora per ogni sottoinsieme
-            di indici distinti la sottomatrice quadrata ottenuta da $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ prendendo le righe con indici $\{i_0,\dots,i_n\}$
-            ha determinante non nullo. Quindi $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ ha rango $n+1$.
-        \end{itemize}
+\subsection{Minimi Quadrati}
+Si tratta di una tecnica di ottimizzazione, usata in alternativa all'interpolazione; che permette di trovare una funzione
+che si avvicina il più possibile ad un insieme di dati.
 
-        \begin{theo}{Proiezioni ortogonali versione generale}{}
-            Sia $V$ un sottospazio di $\mathcal C^0\left([a,b]\right)$ di dimensione finita. Per esempio $V=\operatorname{span}_{\mathbb R}\{\phi_0,\dots,\phi_n\}$.
-            Prendiamo $(\cdot,\cdot):\ \mathcal C^0\left([a,b]\right)\times\mathcal C^0\left([a,b]\right)\to\mathbb R$, deve essere un'applicazione:\\
-            \begin{itemize}
-                \item bilineare
-                \item simmetrica
-                \item continua su $\left(\mathcal C^0\left([a,b]\right),\left\|\cdot\right\|_u\right)$, ossia:
-                \[\left|\left(f,g\right)\le c\left\|f\right\|_u\left\|g\right\|_u\right|\]
-                \item definita positiva su $V$, ossia se $(p,p)\ge 0$ e $(p,p)=0$ allora $p=0$\\
-            \end{itemize}
-            Tale che $(\cdot,\cdot)$ è definita come prodotto scalare su $V$.\\
-            Allora per ogni $f\in\mathcal C^0\left([a,b]\right)$ esiste un unica $\phi^*\in V$ tale che:
-            \[\boxed{\left(f-\phi^*,f-\phi^*\right)=\min_{\phi\in V}\left(f-\phi,f-\phi\right)}\]
-        \end{theo}
-        Inoltre $\phi^*$ è caratterizzato dalle equazioni normali, che dicono che l'errore è ortogonale allo spazio:
-        \[\left(f-\phi^*,\phi\right)=0\]
-        Fissando una base $\{v_0,\dots,v_n\}$ di $V$ posso imporre $\phi=v_i$ con $i$ da $0$ a $n$ ed ottengo:
-        \[(\phi^*,v_i)=(f,v_i)\]
+Suppongo di avere dei dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$, e voler creare
+un modello (funzione) $x\mapsto\phi(x)$ con $\phi\in V$, ossia uno spazio di dimensione finita di funzioni continue su $[a,b]$.\\
+Nel caso $m>>1$ e non si ha controllo sul posizionamento degli $x_i$, l'utilizzo dell'interpolazione, è
+una pessima idea per:
+\begin{itemize}
+    \item fenomeno di Runge, ossia il polinomio interpolante può assumere valori inadeguati tra i dati.
+    \item possibile rumore sui dati, può amplificare l'errore.
+    \item mancanza di economia sul modello, ossia utilizzare una quantità più contenuta di parametri.
+\end{itemize}
 
-        \colorbox{yellow}{Osservazione}: Usando la \underline{bilinearità} di $(\cdot,\cdot)$, ottengo:
-        \[(f,v_i)=(\phi^*,v_i)=\left(\sum_{j=0}^{n}c_j^*v_j,v_i\right)=\sum_{j=0}^{n}(v_i,v_j)c_j^*=(Gc^*)_{i,}\]
-        Dove $G_{i,j}:=(v_i,v_j)$ (matrice gramiana) rispetto alla base $\{v_0,\dots,v_n\}$.
+\begin{defi}{Approssimazione ai minimi quadrati}{}
+    Considero i dati $(x_i,y_i)\ i=0,\dots,m$ con $x_i\in[a,b]$ e $y_i\in\mathbb R$ e $V$, sottospazio di dimensione $n$.
+    Voglio trovare $\phi^*\in V$ tale che:
+    \[\sum_{i=0}^{m}\left|\phi^*(x_i)-y_i\right|^2=\min_{\phi\in V}\sum_{i=0}^{m}\left|\phi(x_i)-y_i\right|^2\]
+\end{defi}
 
-        Se invece la base $\{v_0,\dots,v_n\}$ è ortonormale, allora si ottiene:
-        \[\phi^*(x)=\sum_{j=0}^{n}(f,v_j)v_j(x)\]
+Dato che $\phi^*\in V$, allora per ogni base $\Phi=\{\phi_0,\dots,\phi_n\}$ di $V$, esiste un unico $c^*\in\mathbb R^{n+1}$
+tale che $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$. Riscriviamo quindi:
+\[\sum_{i=0}^{m}\left(\sum_{j=0}^{m}c^*_j\phi_i(x)-y_i\right)^2=\min_{c\in\mathbb R^{n+1}}\sum_{i=0}^{m}\left(\sum_{j=0}^{n}c^*_j\phi_i(x)-y_i\right)^2\]
+Corrisponde a:
+\[\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*-y\right\|^2_2=\min_{c\in\mathbb R^{n+1}}\left\|\operatorname{Vand}_\Phi(x_1,\dots,x_m)c-y\right\|_2^2\]
+Dove $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ è la matrice di \underline{Vandermonde rettangolare}:
+\[\operatorname{Vand}_\Phi(x_1,\dots,x_m)_{i,j}=v_j(x_i)\quad\text{detta anche Matrice di Vandermonde generalizzata}\]
+In questo modo invece che una funzione troviamo un vettore, abbiamo dimostrato che risolvere il problema vuol dire:
+\begin{itemize}
+    \item trovare $c^*\in\mathbb R^{n+1}$ che risolve ai minimi quadrati il sistema $\operatorname{Vand}_\Phi(x_1,\dots,x_m)c=y$.
+    \item definire $\phi^*(x)=\sum_{j=0}^{n}c_j^*\phi_j(x)$.
+\end{itemize}
 
-        \begin{ex}{Esempio generale dei minimi quadrati pesati}{}
-            Sia $w_i>0$ e gli $x_i$ punti distinti di $[a,b]$:
-            \[(f,g):=\sum_{i=0}^{m}f(x_i)g(x_i)w_i\]
-            E dato che sono nelle ipotesi del teorema, voglio trovare $\phi^*\in\mathcal P^n$ tale che
-            \[\sum_{k=0}^{m}\left|f(x_k)-\phi^*(x_k)\right|^2w_k=\min_{\phi\in\mathcal P^n}\sum_{k=0}^{m}\left|f(x_k)-\phi(x_k)\right|^2w_k\]
-        \end{ex}
-        $\phi^*$ è detta la migliore \underline{approssimazione polinomiale ai minimi quadrati pesati} di grado al più $n$.
+\colorbox{yellow}{Osservazioni}:
+\begin{itemize}
+    \item Il problema è ben posto se $m\ge n$ e $V$ ha rango massimo, per teorema delle proiezioni ortogonali.
+    \item Se vale tale condizione, allora $c^*$ è caratterizzato dalle equazioni normali
+          \[\operatorname{Vand}_\Phi(x_1,\dots,x_m)^T\operatorname{Vand}_\Phi(x_1,\dots,x_m)c^*=\operatorname{Vand}_\Phi(x_1,\dots,x_m)^Ty\]
+          che si possono risolvere direttamente o con QR o SVD.
+    \item Nel caso $V=\mathcal P^n,\ m\ge n$ e i punti $x_i$ sono a due a due distinti, allora per ogni sottoinsieme
+          di indici distinti la sottomatrice quadrata ottenuta da $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ prendendo le righe con indici $\{i_0,\dots,i_n\}$
+          ha determinante non nullo. Quindi $\operatorname{Vand}_\Phi(x_1,\dots,x_m)$ ha rango $n+1$.
+\end{itemize}
 
-        Questo metodo ci aiuta nel caso di dati rumorosi e previene il fenomeno di Runge, per spiegare questo fatto usiamo la stima di Lebesgue.
+\begin{theo}{Proiezioni ortogonali versione generale}{}
+    Sia $V$ un sottospazio di $\mathcal C^0\left([a,b]\right)$ di dimensione finita. Per esempio $V=\operatorname{span}_{\mathbb R}\{\phi_0,\dots,\phi_n\}$.
+    Prendiamo $(\cdot,\cdot):\ \mathcal C^0\left([a,b]\right)\times\mathcal C^0\left([a,b]\right)\to\mathbb R$, deve essere un'applicazione:\\
+    \begin{itemize}
+        \item bilineare
+        \item simmetrica
+        \item continua su $\left(\mathcal C^0\left([a,b]\right),\left\|\cdot\right\|_u\right)$, ossia:
+              \[\left|\left(f,g\right)\le c\left\|f\right\|_u\left\|g\right\|_u\right|\]
+        \item definita positiva su $V$, ossia se $(p,p)\ge 0$ e $(p,p)=0$ allora $p=0$\\
+    \end{itemize}
+    Tale che $(\cdot,\cdot)$ è definita come prodotto scalare su $V$.\\
+    Allora per ogni $f\in\mathcal C^0\left([a,b]\right)$ esiste un unica $\phi^*\in V$ tale che:
+    \[\boxed{\left(f-\phi^*,f-\phi^*\right)=\min_{\phi\in V}\left(f-\phi,f-\phi\right)}\]
+\end{theo}
+Inoltre $\phi^*$ è caratterizzato dalle equazioni normali, che dicono che l'errore è ortogonale allo spazio:
+\[\left(f-\phi^*,\phi\right)=0\]
+Fissando una base $\{v_0,\dots,v_n\}$ di $V$ posso imporre $\phi=v_i$ con $i$ da $0$ a $n$ ed ottengo:
+\[(\phi^*,v_i)=(f,v_i)\]
 
-        \begin{defi}{Operatore di proiezione ai minimi quadrati pesati}{}
-            Sia $\{\psi_j\}_{j=0}^n$ una base di $V$ ortonormale rispetto a $(\cdot,\cdot)$, allora definisco l'operatore $\Pi:\ \mathcal C^0([a,b])\to V$ come:
-            \[\Pi f(x):=\sum_{j=0}^{n}(f,\psi_j)\psi_j(x)\]
-        \end{defi}
+\colorbox{yellow}{Osservazione}: Usando la \underline{bilinearità} di $(\cdot,\cdot)$, ottengo:
+\[(f,v_i)=(\phi^*,v_i)=\left(\sum_{j=0}^{n}c_j^*v_j,v_i\right)=\sum_{j=0}^{n}(v_i,v_j)c_j^*=(Gc^*)_{i,}\]
+Dove $G_{i,j}:=(v_i,v_j)$ (matrice gramiana) rispetto alla base $\{v_0,\dots,v_n\}$.
 
-        Di conseguenza la norma dell'operatore è:
-        \[\left\|\Pi\right\|:=\sup\frac{\left\|\Pi f\right\|_u}{\left\|f\right\|_u}\le\max\sum_{i=0}^{m}\left|\sum_{j=0}^{n}\psi_j(x_i)\psi_j(x)\right|w_i=:\Lambda_n\]
-        Tramite questa stima si può scrivere una disuguaglianza alla Lebesgue
-        \[\left\|f-\Pi f\right\|_u\le(1+\left\|\Pi\right\|)\min_{q\in V}\left\|f-q\right\|_u\le(1+\Lambda_n)\min_{q\in V}\left\|f-q\right\|_u\]
+Se invece la base $\{v_0,\dots,v_n\}$ è ortonormale, allora si ottiene:
+\[\phi^*(x)=\sum_{j=0}^{n}(f,v_j)v_j(x)\]
 
-        \subsubsection{Base ortonormale con QR}
-        Sia $\Phi=\{\phi_0,\dots,\phi_n\}$ una base di $V$, $x_i\in[a,b]$ e $w_i>0$, scelti
-        in modo che $(f,g)=\sum_{k=0}^{m}f(x_k)g(x_k)w_k$ definisce un prodotto scalare su $V$.
-        Siano $x_i^{(\mathrm{eval})}\ i=0,\dots,M>>m$ punti di valutazione.\\
-        Pongo $W=\operatorname{diag}(\sqrt{w_0},\dots,\sqrt{w_m})\operatorname{Vand}_\Phi(x_0,\dots,x_m)$ in modo che Gramiano ($G$) che rappresenta 
-        il prodotto nella base $\Phi$, risulti:
-        \[G=W^TW\]
-        Ora sia $W=QR$ la fattorizzazione QR, dato che $W$ ha $n+1$ colonne linearmente indipendenti, abbiamo:
-        \[W=QR=Q_0R_0\]
-        Dove $Q_0$ rappresenta le prime $n+1$ colonne di $Q$ e $R_0$ le prime righe di $R$.
-        La matrice di valutazione $\operatorname{Vand}_\Psi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ si ottiene moltiplicando a destra $\operatorname{Vand}_\Phi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ per $R_0^{-1}$.
+\begin{ex}{Esempio generale dei minimi quadrati pesati}{}
+    Sia $w_i>0$ e gli $x_i$ punti distinti di $[a,b]$:
+    \[(f,g):=\sum_{i=0}^{m}f(x_i)g(x_i)w_i\]
+    E dato che sono nelle ipotesi del teorema, voglio trovare $\phi^*\in\mathcal P^n$ tale che
+    \[\sum_{k=0}^{m}\left|f(x_k)-\phi^*(x_k)\right|^2w_k=\min_{\phi\in\mathcal P^n}\sum_{k=0}^{m}\left|f(x_k)-\phi(x_k)\right|^2w_k\]
+\end{ex}
+$\phi^*$ è detta la migliore \underline{approssimazione polinomiale ai minimi quadrati pesati} di grado al più $n$.
 
-        \subsubsection{Base ortonormale con SVD}
-        Usando le stesse ipotesi di QR, consideriamo la fattorizzazione:
-        \[W=U\Sigma V^T=U_0\Sigma_0 V^T\]
-        Dove $U_0$ rappresenta le prime $n+1$ colonne di $U$ e $\Sigma_0$ le prime righe di $\Sigma$.
-        Questa volta invece che $R_0^{-1}$ si usa $\left(\Sigma_0V^T\right)^{-1}=V\Sigma_0^{-1}$.
+Questo metodo ci aiuta nel caso di dati rumorosi e previene il fenomeno di Runge, per spiegare questo fatto usiamo la stima di Lebesgue.
 
-        Per quanto riguarda la gestione del malcondizionamento, nel caso in cui la base $\Phi$ è inadatta
-        al prodotto scalare, conviene fare un cambio di base per abbassare il condizionamento del problema e successivamente
-        ricalcolare le fattorizzazioni e il cambio di base. In questo modo si hanno basi ortonormali a precisione di macchina.
-        
-        \begin{theo}{Calcolo dell'approssimante}{}
-            Se le matrici di Vandermonde sono state calcolate sulla base $\Psi$ nei punti $x_k\ k=0,\dots,m$
-            che sui punti di valutazione $x_i^{\mathrm{eval}}$, il calcolo dell'approssimante diventa il prodotto matrice vettore:
-            \[\begin{pmatrix}
-                \Pi f\left(x_0^{(\mathrm{eval})}\right)\\
-                \vdots\\
-                \Pi f\left(x_M^{(\mathrm{eval})}\right)
-            \end{pmatrix}=P\begin{pmatrix}
-                f(x_0)\\
-                \vdots\\
-                f(x_m)
-            \end{pmatrix}\]
-            Con \[P:=\operatorname{Vand}_\Psi\left(x_0^{(\mathrm{eval})},\dots,x_M^{(\mathrm{eval})}\right)\operatorname{Vand}_\Psi\left(x_0,\dots,x_m\right)^T\operatorname{diag}\left(w_0,\dots,w_m\right)\]
-        \end{theo}
-        \colorbox{yellow}{Nota}:
-        Dalla definizione di norma indotta, e dal fatto che la norma infinito di matrici è indotta dalla norma infinito di vettori
-        si ha:\[\left\|\begin{pmatrix}
-                \Pi f\left(x_0^{(\mathrm{eval})}\right)\\
-                \vdots\\
-                \Pi f\left(x_M^{(\mathrm{eval})}\right)
-            \end{pmatrix}\right\|_\infty=\left\|P\right\|_\infty\left\|\begin{pmatrix}
-                f(x_0)\\
-                \vdots\\
-                f(x_m)
-            \end{pmatrix}\right\|_\infty\]
-            Per la dimostrazione basta guardare la prima parte della lez.19 del prof, ma non credo serva.
+\begin{defi}{Operatore di proiezione ai minimi quadrati pesati}{}
+    Sia $\{\psi_j\}_{j=0}^n$ una base di $V$ ortonormale rispetto a $(\cdot,\cdot)$, allora definisco l'operatore $\Pi:\ \mathcal C^0([a,b])\to V$ come:
+    \[\Pi f(x):=\sum_{j=0}^{n}(f,\psi_j)\psi_j(x)\]
+\end{defi}
 
-        \section{Quadratura Numerica}
-        Serve per risolvere il problema: $f\in\mathcal C^0\left([a,b]\right)$ e voglio calcolare/approssimare $\int_{a}^{b}f(x)dx$ con $-\infty<a<b<+\infty$.
-        Questo problema è ben definito e ben condizionato, perchè se prendiamo $\widetilde{f}\in\mathcal C^0\left([a,b]\right)$ e calcoliamo la differenza:
-        \begin{align*}
-        &\left|\int_{a}^{b}f\cdot dx-\int_{a}^{b}\widetilde{f}\cdot dx\right|\underset{\text{uso linearità}}{=}\left|\int_{a}^{b}\left(f-\widetilde{f}\right)(x)\cdot dx\right|\\
-            &\underset{\text{porto dentro il modulo}}{\le}\int_{a}^{b}\underbrace{\left|f-\widetilde{f}\right|}_{\le\left\|f-\widetilde{f}\right\|_u}(x)\cdot dx\le\int_{a}^{b}\left\|f-\widetilde{f}\right\|_u\cdot dx=(b-a)\left\|f-\widetilde{f}\right\|_u
-        \end{align*}
-        Quindi il condizionamento globale assoluto del problema corrisponde alla lunghezza dell'intervallo ossia $b-a$.
-        
-        Per \textbf{quadratura} (cubatura) si intende l'approssimazione:
-        \[\int_{a}^{b}f(x)\cdot dx\approx\sum_{i=0}^{n}f(x_i)w_i\quad x_i\in[a,b]\]
-        Dove $w_i$ sono i pesi e $x_i$ sono i nodi. La quadratura si indica con $Q_{x,w}(f)$.
+Di conseguenza la norma dell'operatore è:
+\[\left\|\Pi\right\|:=\sup\frac{\left\|\Pi f\right\|_u}{\left\|f\right\|_u}\le\max\sum_{i=0}^{m}\left|\sum_{j=0}^{n}\psi_j(x_i)\psi_j(x)\right|w_i=:\Lambda_n\]
+Tramite questa stima si può scrivere una disuguaglianza alla Lebesgue
+\[\left\|f-\Pi f\right\|_u\le(1+\left\|\Pi\right\|)\min_{q\in V}\left\|f-q\right\|_u\le(1+\Lambda_n)\min_{q\in V}\left\|f-q\right\|_u\]
 
-        Il problema di partenza era ben condizionato, ma devo vedere su questa approssimazione amplifica gli errori che possono essere in $f$. Calcolo quindi la stabilità di $Q_{x,w}(f)$:
-        \begin{align*}
-            &\left|Q_{x,w}(f)-Q_{x,w}(\widetilde{f})\right|=\left|\sum_{i=0}^{n}f(x_i)w_i-\sum_{i=0}^{n}\widetilde{f}(x_i)w_i\right|=\left|\sum_{i=0}^{n}\left(f(x_i)-\widetilde{f}(x_i)\right)w_i\right|\\
-            &\le\sum_{i=0}^{n}\left|f(x_i)-\widetilde{f}(x_i)\right|\cdot|w_i|\le\left\|f-\widetilde{f}\right\|_u\sum_{i=0}^{n}|w_i|
-        \end{align*}
-        Se suppongo che la formula sia esatta sulle costanti, ossia\[\int_{a}^{b}c\cdot dx=Q_{x,w}(c)\Rightarrow\sum_{i=0}^{n}w_i=\int_{a}^{b}1\cdot dx=(b-a)\]
-        Quindi:
-        \begin{align*}
-            &=\left\|f-\widetilde{f}\right\|_u\cdot(b-a)\cdot\underbrace{\frac{\sum_{i=0}^{n}|w_i|}{b-a}}_{\text{fattore di stabilità }\ge 1}
-        \end{align*}
-        Il fattore di stabilità è $1$ se $w_i\ge0\ \forall i$. Se invece ho pesi negativi, allora posso avere fattori di stabilità anche molto grandi.\\
-        Questo implica che vogliamo formule con pesi positivi (o pochi pesi negativi), perchè se si sbaglia nella valutazione di $f$,
-        questa stima dice che il numero ottenuto, amplifica l'errore ottenuto dall'integrazione con il fattore di stabilità.
+\subsubsection{Base ortonormale con QR}
+Sia $\Phi=\{\phi_0,\dots,\phi_n\}$ una base di $V$, $x_i\in[a,b]$ e $w_i>0$, scelti
+in modo che $(f,g)=\sum_{k=0}^{m}f(x_k)g(x_k)w_k$ definisce un prodotto scalare su $V$.
+Siano $x_i^{(\mathrm{eval})}\ i=0,\dots,M>>m$ punti di valutazione.\\
+Pongo $W=\operatorname{diag}(\sqrt{w_0},\dots,\sqrt{w_m})\operatorname{Vand}_\Phi(x_0,\dots,x_m)$ in modo che Gramiano ($G$) che rappresenta
+il prodotto nella base $\Phi$, risulti:
+\[G=W^TW\]
+Ora sia $W=QR$ la fattorizzazione QR, dato che $W$ ha $n+1$ colonne linearmente indipendenti, abbiamo:
+\[W=QR=Q_0R_0\]
+Dove $Q_0$ rappresenta le prime $n+1$ colonne di $Q$ e $R_0$ le prime righe di $R$.
+La matrice di valutazione $\operatorname{Vand}_\Psi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ si ottiene moltiplicando a destra $\operatorname{Vand}_\Phi\left(x_0^{\mathrm{eval}},\dots,x_M^{\mathrm{eval}}\right)$ per $R_0^{-1}$.
 
-        \subsection{Formule di Quadratura}
-            \begin{itemize}
-                \item [\checkmark] Formule interpolatorie\[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
-                \item [\checkmark] Formule interpolatorie composte\[\int_{a}^{b}f\cdot dx=\sum_{k=0}^{m}\int_{a_k}^{b_k}f\cdot dx\approx\sum_{k=0}^{m}\int_{a_k}^{b_k}I_nf\cdot dx\]
-                \item Formule Gaussiane si basano sul mettere i nodi sugli zeri di un particolare polinomio ortogonale
-                \item Altre tecniche sono: adattive/iterative, estrapolazione e asintotiche
-            \end{itemize}
+\subsubsection{Base ortonormale con SVD}
+Usando le stesse ipotesi di QR, consideriamo la fattorizzazione:
+\[W=U\Sigma V^T=U_0\Sigma_0 V^T\]
+Dove $U_0$ rappresenta le prime $n+1$ colonne di $U$ e $\Sigma_0$ le prime righe di $\Sigma$.
+Questa volta invece che $R_0^{-1}$ si usa $\left(\Sigma_0V^T\right)^{-1}=V\Sigma_0^{-1}$.
 
-        \subsection{Formule interpolatorie semplici}
-            
+Per quanto riguarda la gestione del malcondizionamento, nel caso in cui la base $\Phi$ è inadatta
+al prodotto scalare, conviene fare un cambio di base per abbassare il condizionamento del problema e successivamente
+ricalcolare le fattorizzazioni e il cambio di base. In questo modo si hanno basi ortonormali a precisione di macchina.
+
+\begin{theo}{Calcolo dell'approssimante}{}
+    Se le matrici di Vandermonde sono state calcolate sulla base $\Psi$ nei punti $x_k\ k=0,\dots,m$
+    che sui punti di valutazione $x_i^{\mathrm{eval}}$, il calcolo dell'approssimante diventa il prodotto matrice vettore:
+    \[\begin{pmatrix}
+            \Pi f\left(x_0^{(\mathrm{eval})}\right) \\
+            \vdots                                  \\
+            \Pi f\left(x_M^{(\mathrm{eval})}\right)
+        \end{pmatrix}=P\begin{pmatrix}
+            f(x_0) \\
+            \vdots \\
+            f(x_m)
+        \end{pmatrix}\]
+    Con \[P:=\operatorname{Vand}_\Psi\left(x_0^{(\mathrm{eval})},\dots,x_M^{(\mathrm{eval})}\right)\operatorname{Vand}_\Psi\left(x_0,\dots,x_m\right)^T\operatorname{diag}\left(w_0,\dots,w_m\right)\]
+\end{theo}
+\colorbox{yellow}{Nota}:
+Dalla definizione di norma indotta, e dal fatto che la norma infinito di matrici è indotta dalla norma infinito di vettori
+si ha:\[\left\|\begin{pmatrix}
+        \Pi f\left(x_0^{(\mathrm{eval})}\right) \\
+        \vdots                                  \\
+        \Pi f\left(x_M^{(\mathrm{eval})}\right)
+    \end{pmatrix}\right\|_\infty=\left\|P\right\|_\infty\left\|\begin{pmatrix}
+        f(x_0) \\
+        \vdots \\
+        f(x_m)
+    \end{pmatrix}\right\|_\infty\]
+Per la dimostrazione basta guardare la prima parte della lez.19 del prof, ma non credo serva.
+
+\section{Quadratura Numerica}
+Serve per risolvere il problema: $f\in\mathcal C^0\left([a,b]\right)$ e voglio calcolare/approssimare $\int_{a}^{b}f(x)dx$ con $-\infty<a<b<+\infty$.
+Questo problema è ben definito e ben condizionato, perchè se prendiamo $\widetilde{f}\in\mathcal C^0\left([a,b]\right)$ e calcoliamo la differenza:
+\begin{align*}
+     & \left|\int_{a}^{b}f\cdot dx-\int_{a}^{b}\widetilde{f}\cdot dx\right|\underset{\text{uso linearità}}{=}\left|\int_{a}^{b}\left(f-\widetilde{f}\right)(x)\cdot dx\right|                                                                           \\
+     & \underset{\text{porto dentro il modulo}}{\le}\int_{a}^{b}\underbrace{\left|f-\widetilde{f}\right|}_{\le\left\|f-\widetilde{f}\right\|_u}(x)\cdot dx\le\int_{a}^{b}\left\|f-\widetilde{f}\right\|_u\cdot dx=(b-a)\left\|f-\widetilde{f}\right\|_u
+\end{align*}
+Quindi il condizionamento globale assoluto del problema corrisponde alla lunghezza dell'intervallo ossia $b-a$.
+
+Per \textbf{quadratura} (cubatura) si intende l'approssimazione:
+\[\int_{a}^{b}f(x)\cdot dx\approx\sum_{i=0}^{n}f(x_i)w_i\quad x_i\in[a,b]\]
+Dove $w_i$ sono i pesi e $x_i$ sono i nodi. La quadratura si indica con $Q_{x,w}(f)$.
+
+Il problema di partenza era ben condizionato, ma devo vedere su questa approssimazione amplifica gli errori che possono essere in $f$. Calcolo quindi la stabilità di $Q_{x,w}(f)$:
+\begin{align*}
+     & \left|Q_{x,w}(f)-Q_{x,w}(\widetilde{f})\right|=\left|\sum_{i=0}^{n}f(x_i)w_i-\sum_{i=0}^{n}\widetilde{f}(x_i)w_i\right|=\left|\sum_{i=0}^{n}\left(f(x_i)-\widetilde{f}(x_i)\right)w_i\right| \\
+     & \le\sum_{i=0}^{n}\left|f(x_i)-\widetilde{f}(x_i)\right|\cdot|w_i|\le\left\|f-\widetilde{f}\right\|_u\sum_{i=0}^{n}|w_i|
+\end{align*}
+Se suppongo che la formula sia esatta sulle costanti, ossia\[\int_{a}^{b}c\cdot dx=Q_{x,w}(c)\Rightarrow\sum_{i=0}^{n}w_i=\int_{a}^{b}1\cdot dx=(b-a)\]
+Quindi:
+\begin{align*}
+     & =\left\|f-\widetilde{f}\right\|_u\cdot(b-a)\cdot\underbrace{\frac{\sum_{i=0}^{n}|w_i|}{b-a}}_{\text{fattore di stabilità }\ge 1}
+\end{align*}
+Il fattore di stabilità è $1$ se $w_i\ge0\ \forall i$. Se invece ho pesi negativi, allora posso avere fattori di stabilità anche molto grandi.\\
+Questo implica che vogliamo formule con pesi positivi (o pochi pesi negativi), perchè se si sbaglia nella valutazione di $f$,
+questa stima dice che il numero ottenuto, amplifica l'errore ottenuto dall'integrazione con il fattore di stabilità.
+
+\subsection{Formule di Quadratura}
+\begin{itemize}
+    \item [\checkmark] Formule interpolatorie\[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
+    \item [\checkmark] Formule interpolatorie composte\[\int_{a}^{b}f\cdot dx=\sum_{k=0}^{m}\int_{a_k}^{b_k}f\cdot dx\approx\sum_{k=0}^{m}\int_{a_k}^{b_k}I_nf\cdot dx\]
+    \item Formule Gaussiane si basano sul mettere i nodi sugli zeri di un particolare polinomio ortogonale
+    \item Altre tecniche sono: adattive/iterative, estrapolazione e asintotiche
+\end{itemize}
+
+\subsubsection{Formule interpolatorie semplici}
+Dimostro che la seguente formula è di quadratura:
+\[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
+
+Prendo $x_0,\dots,x_n$ nodi di interpolazione e per la definizione di operatore di interpolazione ottengo:
+\begin{align*}
+    &\int_{a}^{b}I_n[f](x)\cdot dx=\int_{a}^{b}\sum_{i=0}^{n}l_i(x)f(x_i)\cdot dx\\
+    &=\sum_{i=0}^{n}f(x_i)\underbrace{\int_{a}^{b}l_i(x)\cdot dx}_{w_i}
+\end{align*}
+Per studiare questi metodi è conveniente usare l'intervallo $[0,1]$. Quindi:
+\begin{align*}
+    &\widetilde{f}(t)=f(a+t(b-a))\quad t\in[0,1]\\
+    &\int_{a}^{b}f(x)\cdot dx=\int_{0}^{1}\widetilde{f}(t)\cdot dt\cdot(b-a)\approx(b-a)\sum_{i=0}^{n}\widetilde{f}(t_i)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\\
+    &=\sum_{i=0}^{n}\widetilde{f}(t_i)(b-a)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\quad\text{con }t_i=\frac{x_i-a}{b-a} \\
+\end{align*}
+
 \end{document}
