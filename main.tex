@@ -3045,7 +3045,7 @@ Il fattore di stabilità è $1$ se $w_i\ge0\ \forall i$. Se invece ho pesi negat
 Questo implica che vogliamo formule con pesi positivi (o pochi pesi negativi), perchè se si sbaglia nella valutazione di $f$,
 questa stima dice che il numero ottenuto, amplifica l'errore ottenuto dall'integrazione con il fattore di stabilità.
 
-\subsection{Formule di Quadratura}
+\large\textbf{Formule di Quadratura}\normalsize
 \begin{itemize}
     \item [\checkmark] Formule interpolatorie\[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
     \item [\checkmark] Formule interpolatorie composte\[\int_{a}^{b}f\cdot dx=\sum_{k=0}^{m}\int_{a_k}^{b_k}f\cdot dx\approx\sum_{k=0}^{m}\int_{a_k}^{b_k}I_nf\cdot dx\]
@@ -3053,7 +3053,7 @@ questa stima dice che il numero ottenuto, amplifica l'errore ottenuto dall'integ
     \item Altre tecniche sono: adattive/iterative, estrapolazione e asintotiche
 \end{itemize}
 
-\subsubsection{Formule interpolatorie semplici}
+\subsection{Formule interpolatorie semplici}
 Dimostro che la seguente formula è di quadratura:
 \[\int_{a}^{b}f\cdot dx\approx\int_{a}^{b}I_nf\cdot dx\]
 
@@ -3065,8 +3065,53 @@ Prendo $x_0,\dots,x_n$ nodi di interpolazione e per la definizione di operatore 
 Per studiare questi metodi è conveniente usare l'intervallo $[0,1]$. Quindi:
 \begin{align*}
     &\widetilde{f}(t)=f(a+t(b-a))\quad t\in[0,1]\\
-    &\int_{a}^{b}f(x)\cdot dx=\int_{0}^{1}\widetilde{f}(t)\cdot dt\cdot(b-a)\approx(b-a)\sum_{i=0}^{n}\widetilde{f}(t_i)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\\
+    &\int_{a}^{b}f(x)\cdot dx\underset{\text{cambio var}}{=}\int_{0}^{1}\widetilde{f}(t)\cdot dt\cdot(b-a)\approx(b-a)\sum_{i=0}^{n}\widetilde{f}(t_i)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\\
     &=\sum_{i=0}^{n}\widetilde{f}(t_i)(b-a)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\quad\text{con }t_i=\frac{x_i-a}{b-a} \\
 \end{align*}
+Dove $l_i$ sono i polinomi di Lagrange relativi ai nodi $x_0,\dots,x_n$ e $\widetilde{l_i}=l_i\left(a+t(b-a)\right)$.
 
+\subsubsection{Formule su nodi equispaziati ed interpolatorie (Newton-Cotes)}
+Ci sono varie casistiche, in cui bisogna scegliere $n$, ossia il numero di nodi meno 1.
+
+\begin{itemize}
+    \item Caso $n=0$ detto anche \underline{mid-point rule}, perchè si ha un solo nodo e dato che siamo equispaziati
+    \begin{align*}
+        &t_i=\frac{1}{2}\quad \widetilde{l_i}(t)=1\quad \int_{0}^{1}\widetilde{l_i}(t)\cdot dt=1\\
+        \int_{a}^{b}f(x)\cdot dx&=\int_{0}^{1}\widetilde{f}(t)\cdot dt(b-a)\approx\sum_{i=0}^{0}\widetilde{f}(t_i)\cdot w_i(b-a)\\
+        &=f(a+t_0(b-a))\cdot 1\cdot(b-a)\\
+        &=f(a+\frac{1}{2}(b-a))\cdot(b-a)=\boxed{f\left(\frac{a+b}{2}\right)\cdot (b-a)}
+    \end{align*}
+    Questa formula significa che dato un intervallo $[a,b]$ e una funzione $f\in\mathcal C^0\left([a,b]\right)$ se si vuole trovare l'area della funzione nell'intervallo (integrale),
+    si calcola l'altezza $f\left(\frac{a+b}{2}\right)$ moltiplicata per la base $b-a$, ci permette di trovare un'approssimazione dell'integrale di $f$.\\
+    Se $f$ è una costante, allora $I_{a,b}[f]=Q_{xw}(f)$, ossia la formula è esatta su $\mathcal P^0$, il grado di esattezza è almeno $0$.
+    \item Caso $n=1$ detta anche \underline{formula del trapezio}. In questo caso si usano 2 punti equispaziati e per comodità si usa $t_0=0,t_1=1$
+    \begin{align*}
+        &\int_{a}^{b}f(x)\cdot dx=(b-a)\cdot\int_{0}^{1}\widetilde{f}(t)\cdot dt\approx(b-a)\cdot\sum_{i=0}^{1}\widetilde{f}(t_i)\cdot\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\\
+        &\text{La base di Lagrange $\widetilde{l_0}$ deve valere $1$ con $t=0$ e $0$ con $t=1$, metre per la base $\widetilde{l_1}$ il contrario}\\
+        &\widetilde{l_0}(t)=1-t\quad\int_{0}^{1}\widetilde{l_0}(t)\cdot dt=\left[t-\frac{t^2}{2}\right]_0^1=\frac{1}{2}\\
+        &\widetilde{l_1}(t)=t\quad\int_{0}^{1}t\cdot dt=\left[\frac{t^2}{2}\right]_0^1=\frac{1}{2}\\
+        &\int_{a}^{b}f(x)\cdot dx\approx(b-a)\left[f(a+0\cdot(b-a))\cdot\frac{1}{2}+f(a+1\cdot(b-a))\cdot\frac{1}{2}\right]\\
+        &=\boxed{\frac{b-a}{2}\cdot\left(f(a)+f(b)\right)}
+    \end{align*}
+    Questa formula significa che dato l'intervallo $[a,b]$ e la funzione $f\in\mathcal C^0\left([a,b]\right)$ se voglio calcolare l'integrale;
+    posso usare come approssimazione la formula per calcolare l'area di un trapezio, ossia base minore sommata a quella maggiore $\left(f(a)+f(b)\right)$, moltiplicata per
+    la metà dell'altezza $\left(\frac{b-a}{2}\right)$.
+    \item Caso $n=2$ detta anche \underline{Formula di Cavalieri-Simpson} (metodo della parabola); si scelgono come nodi $t_0=0,t_1=\frac{1}{2},t_2=1$, ossia
+    i due estremi dell'intervallo e il punto medio. 
+    \begin{align*}
+        &\int_{a}^{b}f(x)\cdot dx=(b-a)\int_{0}^{1}\widetilde{f}(t)\cdot dt\approx(b-a)\sum_{i=0}^{2}\widetilde{f}(t_i)\int_{0}^{1}\widetilde{l_i}(t)\cdot dt\\
+        &\text{Il problema è simmetrico quindi il peso }w_0=w_2\\
+        &1=\int_{0}^{1}1\cdot dt=\int_{0}^{1}\sum_{i=0}^{2}\widetilde{l_i}(t)\cdot1\cdot dt=\sum_{i=0}^{2}w_i=w_0+w_1+w_2=2w_0+w_1\\
+        &\text{Basta quindi calcolare solo }w_1\\
+        &\widetilde{l_1}(t)=\frac{t(1-t)}{\frac{1}{4}}=4t(1-t)\\
+        &w_1=\int_{0}^{1}(4t-4t^2)\cdot dt=\left[2t^2\right]_0^1-\frac{4}{3}\left[t^3\right]_0^1=2-\frac{4}{3}=\frac{2}{3}\\
+        1-w_1=2w_0=2w_2\qquad w_0=w_2=\frac{1-w_1}{2}=\frac{1}{6}\\
+        \int_{a}^{b}f(x)\cdot dx\approx\frac{1}{6}f(a)+\frac{4}{6}f\left(\frac{a+b}{2}\right)+\frac{1}{6}f(b)
+    \end{align*}
+    \item Se andiamo avanti, quindi con $n$ maggiori, possiamo avere il fenomeno di Runge ed inoltre; da $n=7$ i pesi sono negativi
+    e aumentando, la quadratura Newton-Cotes diventa instabile.                                                                     
+\end{itemize}
+La soluzione è l'utilizzo delle formule interpolatorie composte.
+
+\subsection{Formule interpolatorie Composte}
 \end{document}

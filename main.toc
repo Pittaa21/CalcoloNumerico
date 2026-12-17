@@ -62,5 +62,6 @@
 \contentsline {subsubsection}{\numberline {7.2.1}Base ortonormale con QR}{57}{subsubsection.7.2.1}%
 \contentsline {subsubsection}{\numberline {7.2.2}Base ortonormale con SVD}{57}{subsubsection.7.2.2}%
 \contentsline {section}{\numberline {8}Quadratura Numerica}{58}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Formule di Quadratura}{59}{subsection.8.1}%
-\contentsline {subsubsection}{\numberline {8.1.1}Formule interpolatorie semplici}{59}{subsubsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1}Formule interpolatorie semplici}{59}{subsection.8.1}%
+\contentsline {subsubsection}{\numberline {8.1.1}Formule su nodi equispaziati ed interpolatorie (Newton-Cotes)}{59}{subsubsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.2}Formule interpolatorie Composte}{61}{subsection.8.2}%
