@@ -2263,8 +2263,21 @@ Si ottiene infine $|\widetilde{x}^* - x^*| \approx \frac{|f(\widetilde{x}^*)|}{|
 \[\boxed{\frac{1}{\left|f'(x^*)\right|}}\]
 È il numero di condizionamento. Piccoli errori sul dato causono grandi errori sulla radice.
 
+\subsection{Metodo di Newton}
 Il \textbf{metodo di Newton} è un altro modo per trovare gli zeri di una funzione, è pratico per per la
 risoluzione di equazioni non lineari. Viene usato in alternativa al \textbf{metodo di bisezione}.
+
+\begin{defi}{Metodo di Newton}{}
+    È un metodo iterativo che si basa sull'approssimare la funzione $f(x)$ con la retta tangente in $x^{(k)}$
+    e trovare l'intersezione di tale tangente con l'asse delle ascisse, in questo modo si determina $x^{(k+1)}$.
+    La formula per la tangente è \[y=f(x^{(k)}+f'\left(x^{(k)}\right)\left(x-x^{(k)}\right)\]
+
+    Considerando di avere l'approssimazione iniziale $x^{(0)}$, in modo iterativo si ha:
+    \[\begin{cases}
+             & x^{(0)}                                                                \\
+             & x^{(k+1)}=x^{(k)}-\frac{f\left(x^{(k)}\right)}{f'\left(x^{(k)}\right)}
+        \end{cases}\]
+\end{defi}
 
 \begin{theo}{Convergenza quadratica locale per radici semplici}{}
     Suppongo che $f\in\mathcal{C}^2\left([a,b]\right),\ x^*\in]a,b[$ \textbf{radice semplice}. Allora
@@ -2278,15 +2291,7 @@ risoluzione di equazioni non lineari. Viene usato in alternativa al \textbf{meto
     Dove $e_k=\left|x^{(k)}-x^*\right|$, ossia $e_{k+1}\approx Ce_k^2$
 \end{theo}
 
-\begin{defi}{Metodo di Newton}{}
-    \[\begin{cases}
-             & x^{(0)}                                                                \\
-             & x^{(k+1)}=x^{(k)}-\frac{f\left(x^{(k)}\right)}{f'\left(x^{(k)}\right)}
-        \end{cases}\]
-    Se esiste la derivata di $f$.
-\end{defi}
-
-\colorbox{yellow}{Dimostrazione}: Iniziamo facendo lo \textbf{sviluppo di Taylor} fino al secondo grado, attorno al punto $x^k$
+\colorbox{yellow}{Dimostrazione} della convergenza quadratica: Iniziamo facendo lo \textbf{sviluppo di Taylor} fino al secondo grado, attorno al punto $x^k$
 \begin{align*}
      & 0= f\left(x^*\right)=f(x^k)+f'(x^k)(x^*-x^k)+\frac{f''\left(\xi_k\right)}{2}\left(x^*-x^k\right)^2\quad\text{con }\xi_k\in\overline{x^*\ x^k} \\
      & \text{Raccolgo }f'(x^k)                                                                                                                       \\
@@ -3133,22 +3138,56 @@ Diventa quindi:
     &\frac{b-a}{n}\quad\text{se }i\ne0,\dots,n
 \end{cases}\]
 
+Per sapere come stimare l'errore dell'integrazione:\[\left|\int_{a}^{b}f(x)\cdot dx-Q_{x,w}(f)\right|\]
+lavoro prima sulle formule semplici, con passo di integrazione $h:=\left|x_{i+1}-x_i\right|$.\\
+Dato che sto usando la formula interpolatoria:\[\int_{a}^{b}f(x)\cdot dx\approx\int_{a}^{b}I_n[f]\cdot dx\]
+Quindi l'errore con segno è:\[E_n=\int_{a}^{b}\left(f-I_n[f]\right)(x)\cdot dx\]
+
 \begin{defi}{Formula di Rappresentazione dell'errore}{}
     Per ogni $x\in[a,b]$ esiste un $\xi_x$ tale che 
     \[f(x)-I_n[f](x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\qquad w_n(x):=\Pi_{i=0}^n(x-x_i)\]
 \end{defi}
+\vspace{10pt}
+\colorbox{yellow}{Errore della formula del trapezio semplice}: Applico quindi la formula appena definita per calcolare
+l'errore della formula del trapezio. Con $n=1$
+\begin{align*}
+    &\int_{a}^{b}f(x)\cdot dx=(b-a)\int_{0}^{1}\widetilde{f}(t)\cdot dt\quad \widetilde{f}(t)=f(a+t(b-a))\\
+    &\int_{a}^{b}f(x)\cdot dx-\int_{a}^{b}I_n[f](x)\cdot dx=(b-a)\int_{0}^{1}\widetilde{f}(t)-I_n[\widetilde{f}](t)\cdot dt\\
+    &\underset{\text{uso formula errore}}{=}(b-a)\int_{0}^{1}\frac{\widetilde{f}''(\xi_t)}{2}\underbrace{(t-t_0)\cdot(t-t_1)}_{w_2(x)}\cdot dt\\
+    &=\left(\frac{b-a}{2}\right)\int_{0}^{1}\widetilde{f''}(\xi_t)\cdot(t^2-t)\cdot dt\quad \circledast
+\end{align*}
+Osservo che $t^2-t$ non cambia segno in $[0,1]$. Quindi posso usare il teorema della media integrale.
+\begin{theo}{Media integrale}{}
+    Se $f,g\in\mathcal C^0\left([a,b]\right)$ e $g$ non cambia segno; allora esiste $c\in[a,b]$ tale che:
+    \[\int f(t)\cdot g(t)\cdot dt=f(c)\cdot\int g(t)\cdot dt\]
+\end{theo}
 
-\colorbox{yellow}{Errore della formula del trapezio}:
+Continuo il calcolo dell'errore della formula del trapezio semplice:
+\begin{align*}
+    \circledast&=\frac{b-a}{2}\cdot\widetilde{f''}(c)\int_{0}^{1}(t^2-t)\cdot dt\quad c\in[a,b]\\
+    \text{Svolgo l'integrale e ho }&=-\frac{1}{12}(b-a)\cdot\widetilde{f''}(c)\\
+    \widetilde{f''}(c)=f''(a+\underbrace{c}_t(b-a))\cdot(b-a)^2
+\end{align*}
+Infine, unendo il risultato di $\circledast$ ho che l'errore è:
+\[E_1=\int_{a}^{b}\left(f(x)-I_n[f](x)\right)\cdot dx=-\frac{b-a}{12}\cdot\underbrace{(b-a)^2\cdot f''(a+c(b-a))}_{\widetilde{f''}(c)}=\boxed{-\frac{(b-a)^3}{12}f''(a+c(b-a))}\]
+In questo caso vale ricordarsi che $b-a$ è sia la lunghezza dell'intervallo, ma anche il passo di integrazione, quindi si può scrivere:
+\[E_1=-\frac{h^3}{12}f''(a+c(h))\qquad\checkmark\]
 
+\begin{defi}{Errore formule composte}{}
+    Come per quelle semplici solo che bisogna farlo per gli $n$ intervalli:
+    \[\int_{a}^{b}f(x)\cdot dx-\sum_{i=1}^{n}Q_{x_i,w_i}(f)=\sum_{i=1}^{n}\left(\int_{a_i}^{b_i}f(x)\cdot dx-Q_{x_i,w_i}(f)\right)\]
+\end{defi}
+\colorbox{yellow}{Errore della formula del trapezio composta}: applico la formula all'errore semplice
+\begin{align*}
+    &E_1^n=\sum_{i=1}^{n}\frac{(b_i-a_i)^3}{12}\cdot f''(c_i)=\frac{(b_i-a_i)^3}{12}\cdot\sum_{i=1}^{n}\frac{f''(c_i)}{n}\cdot n\\
+    &\text{Osservo che: }\sum_{i=1}^{n}\frac{f''(c_i)}{n}=f''(\widetilde{c})\quad \text{Quindi:}\\
+    &E_1^n=\frac{(b_i-a_i)^3}{12}\cdot n\cdot f''(\widetilde{c})\qquad\text{in questo caso }h=b_i-a_i=\frac{b-a}{n}\\
+    &\frac{(b-a)^3}{n^3}\cdot n\cdot\frac{f''(\widetilde{c})}{12}=\boxed{h^2\cdot(b-a)\cdot f''(\widetilde{c})}
+\end{align*}
 
-\subsubsection{Formula Cavalieri-Simpson composta}
-Dato che Cavalieri-Simpson semplice suddivideva l'intervallo in $2$ sottointervalli, quello composto ha $2n$ sottointervalli
-
-
-
-
-\begin{theo}{Teorema di Gauss sulla Quadratura}{}
-    Siano $x_1,\dots,x_n$ zeri di $p_n$, allora $\exists\ w_1,\dots,w_n>0$ tali che:
+\vspace{10pt}
+\begin{theo}{Teorema di Gauss sulla Quadratura (non serve)}{}
+    Siano $x_1,\dots,x_n$ zeri dei polinomi $p_n$, allora $\exists\ w_1,\dots,w_n>0$ tali che:
     \[\int p(x)w(x)\cdot dx=\sum_{i=1}^{n}p(x_i)w_i\quad\forall p\in\mathcal P^{2n+1}\]
 \end{theo}
 \end{document}
