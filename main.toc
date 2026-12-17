@@ -65,3 +65,5 @@
 \contentsline {subsection}{\numberline {8.1}Formule interpolatorie semplici}{59}{subsection.8.1}%
 \contentsline {subsubsection}{\numberline {8.1.1}Formule su nodi equispaziati ed interpolatorie (Newton-Cotes)}{59}{subsubsection.8.1.1}%
 \contentsline {subsection}{\numberline {8.2}Formule interpolatorie Composte}{61}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}Formula dei Trapezi composta}{61}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}Formula Cavalieri-Simpson composta}{61}{subsubsection.8.2.2}%

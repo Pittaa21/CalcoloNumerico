@@ -3114,4 +3114,41 @@ Ci sono varie casistiche, in cui bisogna scegliere $n$, ossia il numero di nodi 
 La soluzione è l'utilizzo delle formule interpolatorie composte.
 
 \subsection{Formule interpolatorie Composte}
+Queste formule suddividono l'intervallo principale in $n$ sottointervalli contigui $[a_i,b_i]$, con $a_1=a,b_n=b$.
+Quindi l'integrale di tutto l'intervallo $[a,b]$ è dato dalla somma di tutti gli integrali di tutti i sottointervalli;
+e si scrive nella forma:
+\[\int_{a}^{b}f(x)\cdot dx=\sum_{i=1}^{n}\int_{a_i}^{b_i}f(x)\cdot dx\approx\sum_{i=1}^{n}Q_{x_i,w_i}(f)\]
+con i nodi $x_i\in[a_i,b_i]$ e $w_i$ i pesi su $x_i$
+
+\subsubsection{Formula dei Trapezi composta}
+Si divide $[a,b]$ in $n$ sottointervalli, complessivamente si hanno $n+1$ nodi
+equidistanti e si può spezzare l'integrale:
+\begin{align*}
+    \int_{a}^{b}f(x)\cdot dx&=\sum_{i=1}^{n}\int_{a+(i-1)\frac{b-a}{n}}^{a+i\frac{b-a}{n}}f(x)\cdot dx\\
+    &\approx\sum_{i=1}^{n}\frac{1}{2}\cdot\frac{b-a}{n}\left(f\left(a+(i-1)\frac{b-a}{n}\right)+f\left(a+i\frac{b-a}{n}\right)\right)
+\end{align*}
+Diventa quindi:
+\[Q_{x,w}(f)=\sum_{i=0}^{n}f(x_i)\cdot w_i\qquad x_i=a+i\cdot\frac{b-a}{n}\qquad w_i=\begin{cases}
+    &\frac{b-a}{n}\cdot\frac{1}{2}\quad \text{se }i=0,\dots,n\\
+    &\frac{b-a}{n}\quad\text{se }i\ne0,\dots,n
+\end{cases}\]
+
+\begin{defi}{Formula di Rappresentazione dell'errore}{}
+    Per ogni $x\in[a,b]$ esiste un $\xi_x$ tale che 
+    \[f(x)-I_n[f](x)=\frac{f^{(n+1)}(\xi_x)}{(n+1)!}w_n(x)\qquad w_n(x):=\Pi_{i=0}^n(x-x_i)\]
+\end{defi}
+
+\colorbox{yellow}{Errore della formula del trapezio}:
+
+
+\subsubsection{Formula Cavalieri-Simpson composta}
+Dato che Cavalieri-Simpson semplice suddivideva l'intervallo in $2$ sottointervalli, quello composto ha $2n$ sottointervalli
+
+
+
+
+\begin{theo}{Teorema di Gauss sulla Quadratura}{}
+    Siano $x_1,\dots,x_n$ zeri di $p_n$, allora $\exists\ w_1,\dots,w_n>0$ tali che:
+    \[\int p(x)w(x)\cdot dx=\sum_{i=1}^{n}p(x_i)w_i\quad\forall p\in\mathcal P^{2n+1}\]
+\end{theo}
 \end{document}
